@@ -219,7 +219,7 @@
   .vis-tag{font-size:10.5px; font-weight:600; border-radius:999px; padding:3px 8px; white-space:nowrap; background:rgba(139,111,255,.18); color:#D4C8FF;}
   .vis-tag.r{background:rgba(248,113,113,.15); color:#FCA5A5;}
   .vis-more{font-size:11.5px; color:#B8B4CC; margin-top:9px; padding-left:2px;}
-  .lk-more{margin-top:2px;}
+  .cl-more{margin-top:8px;}
   .vis-map{position:relative; height:166px;}
   .vis-map img{width:100%; height:100%; object-fit:cover; display:block;}
   .vis-map .ov{position:absolute; left:10px; bottom:10px; background:rgba(18,15,30,.9); border:1px solid rgba(139,111,255,.35); border-radius:10px; padding:7px 10px; box-shadow:0 6px 18px rgba(0,0,0,.3); backdrop-filter:blur(4px);}
@@ -640,48 +640,42 @@
   @keyframes pYes{0%,70%,100%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6);} 25%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6),0 0 0 4px rgba(123,92,250,.22);}}
   @media(prefers-reduced-motion:reduce){ .pch-yes{animation:none;} }
 
-  /* animated "Leaked from companies" sample: original mock-up, brand-tinted letter tiles, not real logos */
-  .lk-feed{position:relative; height:140px; overflow:hidden; -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10px,#000 calc(100% - 6px),transparent 100%); mask-image:linear-gradient(to bottom,transparent 0,#000 10px,#000 calc(100% - 6px),transparent 100%);}
-  .lk{height:66px; padding-top:1px; box-sizing:border-box;}
-  .lk .vis-row{margin-top:0; padding:6px 10px;}
-  .vis-ic.lg{color:#fff; width:26px; height:26px; box-shadow:0 4px 10px -3px rgba(0,0,0,.5);}
+  /* animated "Leaked from companies" sample: one company at a time. Original mock-up, brand-tinted letter tiles, not real logos */
+  .cl-feed{position:relative; height:132px;}
+  .cl{position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:8px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09);}
+  .cl:not(.cl1){display:none;}
+  .cl-row{display:flex; align-items:center; gap:11px;}
+  .vis-ic.lg{color:#fff; width:40px; height:40px; border-radius:11px; font-size:15px; box-shadow:0 6px 14px -4px rgba(0,0,0,.55);}
+  .cl-name{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:19px; color:#fff;}
   .lg-canva{background:linear-gradient(135deg,#19C6D6,#7B2FF7);}
   .lg-in{background:#0A66C2;}
   .lg-zoom{background:#2D8CFF;}
-  .lk-chips{display:flex; flex-wrap:wrap; gap:5px; padding:5px 2px 0 36px;}
-  .lk-chips span{font-size:10.5px; font-weight:600; color:#FCA5A5; background:rgba(248,113,113,.12); border:1px solid rgba(248,113,113,.28); border-radius:6px; padding:2px 7px;}
-  .lk-chips span::before{content:"\00D7"; margin-right:4px; font-weight:700;}
+  .cl-tag{font-size:11.5px; padding:4px 10px;}
+  .cl-chips{display:flex; flex-wrap:nowrap; gap:5px;}
+  .cl-chips span{font-size:10.5px; font-weight:600; color:#FCA5A5; background:rgba(248,113,113,.12); border:1px solid rgba(248,113,113,.28); border-radius:7px; padding:2px 7px; white-space:nowrap;}
+  .cl-chips span::before{content:"\00D7"; margin-right:4px; font-weight:700;}
   @media(prefers-reduced-motion:no-preference){
-    .lk,.lk-more{opacity:0;}
-    .lk1{animation:lkA 10s ease-in-out infinite;} .lk2{animation:lkB 10s ease-in-out infinite;} .lk3{animation:lkC 10s ease-in-out infinite;}
-    .lk-more{animation:lkD 10s ease-in-out infinite;}
-    .lk-in{animation:feedUp 10s ease-in-out infinite;}
-    .lk .vis-ic.lg{animation:lgPop 10s infinite;} .lk2 .vis-ic.lg{animation-name:lgPop2;} .lk3 .vis-ic.lg{animation-name:lgPop3;}
-    .lk-chips span{opacity:0; animation:chA 10s ease-out infinite;}
-    .lk2 .lk-chips span{animation-name:chB;} .lk3 .lk-chips span{animation-name:chC;}
-    .lk-chips span:nth-child(2){animation-delay:.25s;} .lk-chips span:nth-child(3){animation-delay:.5s;}
-    .lk .vis-tag.r{animation:tagP 2.4s ease-in-out infinite;}
+    .cl:not(.cl1){display:flex;}
+    .cl{opacity:0; animation:clCycle 12s ease-in-out infinite; animation-delay:var(--d);}
+    .cl .vis-ic.lg{animation:clPop 12s infinite; animation-delay:var(--d);}
+    .cl-tag,.cl-chips span{opacity:0; animation:clIn 12s ease-out infinite; animation-delay:calc(var(--d) + .35s);}
+    .cl-chips span:nth-child(1){animation-delay:calc(var(--d) + .6s);}
+    .cl-chips span:nth-child(2){animation-delay:calc(var(--d) + .85s);}
+    .cl-chips span:nth-child(3){animation-delay:calc(var(--d) + 1.1s);}
+    .cl-tag{animation-delay:calc(var(--d) + .3s);}
   }
-  @keyframes lkA{0%,4%{opacity:0; transform:translateY(10px);} 10%,92%{opacity:1; transform:none;} 98%,100%{opacity:0; transform:none;}}
-  @keyframes lkB{0%,26%{opacity:0; transform:translateY(10px);} 32%,92%{opacity:1; transform:none;} 98%,100%{opacity:0; transform:none;}}
-  @keyframes lkC{0%,48%{opacity:0; transform:translateY(10px);} 54%,92%{opacity:1; transform:none;} 98%,100%{opacity:0; transform:none;}}
-  @keyframes feedUp{0%,54%{transform:translateY(0);} 62%,92%{transform:translateY(-66px);} 98%,100%{transform:translateY(-66px);}}
-  @keyframes lkD{0%,70%{opacity:0;} 76%,92%{opacity:1;} 98%,100%{opacity:0;}}
-  @keyframes lgPop{0%,5%{transform:scale(.4);} 9%{transform:scale(1.18);} 12%,100%{transform:scale(1);}}
-  @keyframes lgPop2{0%,27%{transform:scale(.4);} 31%{transform:scale(1.18);} 34%,100%{transform:scale(1);}}
-  @keyframes lgPop3{0%,49%{transform:scale(.4);} 53%{transform:scale(1.18);} 56%,100%{transform:scale(1);}}
-  @keyframes chA{0%,11%{opacity:0; transform:translateY(-4px);} 16%,92%{opacity:1; transform:none;} 98%,100%{opacity:0;}}
-  @keyframes chB{0%,33%{opacity:0; transform:translateY(-4px);} 38%,92%{opacity:1; transform:none;} 98%,100%{opacity:0;}}
-  @keyframes chC{0%,55%{opacity:0; transform:translateY(-4px);} 60%,92%{opacity:1; transform:none;} 98%,100%{opacity:0;}}
-  @keyframes tagP{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,0);} 50%{box-shadow:0 0 0 3px rgba(248,113,113,.18);}}
+  @media(max-width:460px){ .cl-feed{height:150px;} .cl-chips{flex-wrap:wrap;} .vis-ic.lg{width:36px; height:36px;} .cl-name{font-size:18px;} }
+  @keyframes clCycle{0%{opacity:0; transform:translateX(28px);} 3%,30%{opacity:1; transform:none;} 33.3%,100%{opacity:0; transform:translateX(-28px);}}
+  @keyframes clPop{0%{transform:scale(.4);} 2.5%{transform:scale(1.15);} 4.5%,100%{transform:scale(1);}}
+  @keyframes clIn{0%{opacity:0; transform:translateY(-4px);} 2.5%,30%{opacity:1; transform:none;} 33.3%,100%{opacity:0;}}
 
-  .auth-badges{display:flex; gap:8px; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
+  .auth-badges{display:flex; gap:10px; margin-top:17px; padding-top:17px; border-top:1px dashed var(--line);}
   .auth-badges[hidden]{display:none;}
-  .ab{flex:1 1 0; min-width:0; display:flex; align-items:center; gap:8px; padding:8px 9px; border-radius:12px; background:var(--bg-tint); border:1px solid var(--line);}
-  .ab svg{flex:0 0 18px; width:18px; height:18px; padding:4px; box-sizing:content-box; border-radius:8px; color:var(--ok); background:color-mix(in srgb,var(--ok) 14%,transparent);}
-  .ab b{display:block; font-size:11.5px; white-space:nowrap; line-height:1.25; color:var(--ink);}
-  .ab small{display:block; font-size:10.5px; line-height:1.3; color:var(--ink-soft);}
-  @media(max-width:380px){ .ab{padding:7px;} .ab b{font-size:11.5px;} .ab small{font-size:10px;} }
+  .ab{flex:1 1 0; min-width:0; display:flex; align-items:center; gap:10px; padding:10px 11px; border-radius:14px; background:var(--bg-tint); border:1px solid var(--line);}
+  .ab svg{flex:0 0 22px; width:22px; height:22px; padding:5px; box-sizing:content-box; border-radius:10px; color:var(--ok); background:color-mix(in srgb,var(--ok) 14%,transparent);}
+  .ab b{display:block; font-size:13.8px; line-height:1.25; color:var(--ink); white-space:nowrap;}
+  .ab small{display:block; font-size:12.6px; line-height:1.3; color:var(--ink-soft);}
+  @media(max-width:560px){ .auth-badges{flex-direction:column;} .ab{padding:11px 13px;} }
 </style>
 </head>
 <body>
@@ -802,11 +796,12 @@
           <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Leaked from companies</span></div>
           <div class="vis-body">
             <div class="vis-head"><span class="vis-num" id="lkNum">26</span><span class="vis-lab">companies leaked your account in internal hacks</span></div>
-            <div class="lk-feed"><div class="lk-in"><div class="lk lk1"><div class="vis-row"><span class="vis-ic lg lg-canva">C</span><span class="t">Canva</span><span class="vis-tag r">Email was leaked</span></div><div class="lk-chips"><span>Email</span><span>Name</span><span>Password</span></div></div>
-            <div class="lk lk2"><div class="vis-row"><span class="vis-ic lg lg-in">in</span><span class="t">LinkedIn</span><span class="vis-tag r">Email was leaked</span></div><div class="lk-chips"><span>Email</span><span>Password</span></div></div>
-            <div class="lk lk3"><div class="vis-row"><span class="vis-ic lg lg-zoom">Z</span><span class="t">Zoom</span><span class="vis-tag r">Email was leaked</span></div><div class="lk-chips"><span>Email</span><span>Password</span></div></div>
-            </div></div>
-            <div class="vis-more lk-more">+ 23 more in the full report</div>
+            <div class="cl-feed">
+              <div class="cl cl1" style="--d:0s"><div class="cl-row"><span class="vis-ic lg lg-canva">C</span><span class="cl-name">Canva</span></div><span class="vis-tag r cl-tag">Email was leaked</span><div class="cl-chips"><span>Email</span><span>Name</span><span>Password</span></div></div>
+              <div class="cl cl2" style="--d:4s"><div class="cl-row"><span class="vis-ic lg lg-in">in</span><span class="cl-name">LinkedIn</span></div><span class="vis-tag r cl-tag">Email was leaked</span><div class="cl-chips"><span>Email</span><span>Password</span></div></div>
+              <div class="cl cl3" style="--d:8s"><div class="cl-row"><span class="vis-ic lg lg-zoom">Z</span><span class="cl-name">Zoom</span></div><span class="vis-tag r cl-tag">Email was leaked</span><div class="cl-chips"><span>Email</span><span>Password</span></div></div>
+            </div>
+            <div class="vis-more cl-more">+ 23 more in the full report</div>
           </div>
         </div>
         <h3>Leaked from companies</h3>
@@ -1045,15 +1040,14 @@
     if(tag && window.MutationObserver) new MutationObserver(sync).observe(tag,{childList:true,characterData:true,subtree:true});
   })();
 
-  // "Leaked from companies" sample: number climbs 0 -> 26 in step with the 10s CSS loop
+  // "Leaked from companies" sample: number climbs 0 -> 26 at the start of each 12s loop
   (function(){
     var el=document.getElementById('lkNum'); if(!el) return;
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var CYC=10000, t0=performance.now();
+    var CYC=12000, t0=performance.now();
     function f(t){
       var k=((t-t0)%CYC)/CYC, v;
-      if(k<0.06) v=0; else if(k<0.78) v=Math.round(26*(1-Math.pow(1-(k-0.06)/0.72,2.2))); else v=26;
-      if(k>0.96) v=26;
+      if(k<0.02) v=0; else if(k<0.12) v=Math.round(26*(1-Math.pow(1-(k-0.02)/0.10,2.2))); else v=26;
       var txt=String(v); if(el.textContent!==txt) el.textContent=txt;
       requestAnimationFrame(f);
     }
