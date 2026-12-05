@@ -219,6 +219,7 @@
   .vis-tag{font-size:10.5px; font-weight:600; border-radius:999px; padding:3px 8px; white-space:nowrap; background:rgba(139,111,255,.18); color:#D4C8FF;}
   .vis-tag.r{background:rgba(248,113,113,.15); color:#FCA5A5;}
   .vis-more{font-size:11.5px; color:#B8B4CC; margin-top:9px; padding-left:2px;}
+  .lk-more{margin-top:2px;}
   .vis-map{position:relative; height:166px;}
   .vis-map img{width:100%; height:100%; object-fit:cover; display:block;}
   .vis-map .ov{position:absolute; left:10px; bottom:10px; background:rgba(18,15,30,.9); border:1px solid rgba(139,111,255,.35); border-radius:10px; padding:7px 10px; box-shadow:0 6px 18px rgba(0,0,0,.3); backdrop-filter:blur(4px);}
@@ -638,6 +639,41 @@
     .pch-best{position:absolute; top:-10px; right:10px; font-size:10.5px; font-weight:700; color:#fff; background:#5B3DE4; padding:3px 8px; border-radius:999px;}
   @keyframes pYes{0%,70%,100%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6);} 25%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6),0 0 0 4px rgba(123,92,250,.22);}}
   @media(prefers-reduced-motion:reduce){ .pch-yes{animation:none;} }
+
+  /* animated "Leaked from companies" sample: original mock-up, brand-tinted letter tiles, not real logos */
+  .lk-feed{position:relative; height:140px; overflow:hidden; -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10px,#000 calc(100% - 6px),transparent 100%); mask-image:linear-gradient(to bottom,transparent 0,#000 10px,#000 calc(100% - 6px),transparent 100%);}
+  .lk{height:66px; padding-top:1px; box-sizing:border-box;}
+  .lk .vis-row{margin-top:0; padding:6px 10px;}
+  .vis-ic.lg{color:#fff; width:26px; height:26px; box-shadow:0 4px 10px -3px rgba(0,0,0,.5);}
+  .lg-canva{background:linear-gradient(135deg,#19C6D6,#7B2FF7);}
+  .lg-in{background:#0A66C2;}
+  .lg-zoom{background:#2D8CFF;}
+  .lk-chips{display:flex; flex-wrap:wrap; gap:5px; padding:5px 2px 0 36px;}
+  .lk-chips span{font-size:10.5px; font-weight:600; color:#FCA5A5; background:rgba(248,113,113,.12); border:1px solid rgba(248,113,113,.28); border-radius:6px; padding:2px 7px;}
+  .lk-chips span::before{content:"\00D7"; margin-right:4px; font-weight:700;}
+  @media(prefers-reduced-motion:no-preference){
+    .lk,.lk-more{opacity:0;}
+    .lk1{animation:lkA 10s ease-in-out infinite;} .lk2{animation:lkB 10s ease-in-out infinite;} .lk3{animation:lkC 10s ease-in-out infinite;}
+    .lk-more{animation:lkD 10s ease-in-out infinite;}
+    .lk-in{animation:feedUp 10s ease-in-out infinite;}
+    .lk .vis-ic.lg{animation:lgPop 10s infinite;} .lk2 .vis-ic.lg{animation-name:lgPop2;} .lk3 .vis-ic.lg{animation-name:lgPop3;}
+    .lk-chips span{opacity:0; animation:chA 10s ease-out infinite;}
+    .lk2 .lk-chips span{animation-name:chB;} .lk3 .lk-chips span{animation-name:chC;}
+    .lk-chips span:nth-child(2){animation-delay:.25s;} .lk-chips span:nth-child(3){animation-delay:.5s;}
+    .lk .vis-tag.r{animation:tagP 2.4s ease-in-out infinite;}
+  }
+  @keyframes lkA{0%,4%{opacity:0; transform:translateY(10px);} 10%,92%{opacity:1; transform:none;} 98%,100%{opacity:0; transform:none;}}
+  @keyframes lkB{0%,26%{opacity:0; transform:translateY(10px);} 32%,92%{opacity:1; transform:none;} 98%,100%{opacity:0; transform:none;}}
+  @keyframes lkC{0%,48%{opacity:0; transform:translateY(10px);} 54%,92%{opacity:1; transform:none;} 98%,100%{opacity:0; transform:none;}}
+  @keyframes feedUp{0%,54%{transform:translateY(0);} 62%,92%{transform:translateY(-66px);} 98%,100%{transform:translateY(-66px);}}
+  @keyframes lkD{0%,70%{opacity:0;} 76%,92%{opacity:1;} 98%,100%{opacity:0;}}
+  @keyframes lgPop{0%,5%{transform:scale(.4);} 9%{transform:scale(1.18);} 12%,100%{transform:scale(1);}}
+  @keyframes lgPop2{0%,27%{transform:scale(.4);} 31%{transform:scale(1.18);} 34%,100%{transform:scale(1);}}
+  @keyframes lgPop3{0%,49%{transform:scale(.4);} 53%{transform:scale(1.18);} 56%,100%{transform:scale(1);}}
+  @keyframes chA{0%,11%{opacity:0; transform:translateY(-4px);} 16%,92%{opacity:1; transform:none;} 98%,100%{opacity:0;}}
+  @keyframes chB{0%,33%{opacity:0; transform:translateY(-4px);} 38%,92%{opacity:1; transform:none;} 98%,100%{opacity:0;}}
+  @keyframes chC{0%,55%{opacity:0; transform:translateY(-4px);} 60%,92%{opacity:1; transform:none;} 98%,100%{opacity:0;}}
+  @keyframes tagP{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,0);} 50%{box-shadow:0 0 0 3px rgba(248,113,113,.18);}}
 </style>
 </head>
 <body>
@@ -667,7 +703,7 @@
     <div>
       <span class="eyebrow">Phone + email exposure scan</span>
       <h1>Right now, strangers can find your <span class="accent">phone number and email online</span></h1>
-      <p class="sub"><span class="sub-long">Old accounts and leaked passwords stay public for years. Scammers search for them and buy them, and that's how scam calls and WhatsApp messages reach you. Find your leaked information and stop it. Your plain-English report arrives in about 5 minutes, with steps to manage what we find.</span><span class="sub-short">Scammers buy leaked phone numbers and emails. See what's out there about you, and how to stop it.</span></p>
+      <p class="sub"><span class="sub-long">Old accounts and leaked passwords stay public for years. Scammers search for them and buy them, and that's how scam calls and WhatsApp messages reach you. Find your leaked information and stop it. Your plain-English report arrives in about 5 minutes, with steps to manage what we find.</span><span class="sub-short">Your details may be out there without you knowing. We'll show you what's public, in plain English, and help you take it back.</span></p>
       <div class="pills">
         <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Report in ~5 minutes</span>
         <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>We don't store your data</span>
@@ -753,11 +789,12 @@
         <div class="vis" role="img" aria-label="Example from a real report: 26 company leaks had one email, including Canva, LinkedIn and Zoom">
           <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Leaked from companies</span></div>
           <div class="vis-body">
-            <div class="vis-head"><span class="vis-num">26</span><span class="vis-lab">companies leaked your account in internal hacks</span></div>
-            <div class="vis-row"><span class="vis-ic">C</span><span class="t">Canva</span><span class="vis-tag r">Email was leaked</span></div>
-            <div class="vis-row"><span class="vis-ic">in</span><span class="t">LinkedIn</span><span class="vis-tag r">Email was leaked</span></div>
-            <div class="vis-row"><span class="vis-ic">Z</span><span class="t">Zoom</span><span class="vis-tag r">Email was leaked</span></div>
-            <div class="vis-more">+ 23 more in the full report</div>
+            <div class="vis-head"><span class="vis-num" id="lkNum">26</span><span class="vis-lab">companies leaked your account in internal hacks</span></div>
+            <div class="lk-feed"><div class="lk-in"><div class="lk lk1"><div class="vis-row"><span class="vis-ic lg lg-canva">C</span><span class="t">Canva</span><span class="vis-tag r">Email was leaked</span></div><div class="lk-chips"><span>Email</span><span>Name</span><span>Password</span></div></div>
+            <div class="lk lk2"><div class="vis-row"><span class="vis-ic lg lg-in">in</span><span class="t">LinkedIn</span><span class="vis-tag r">Email was leaked</span></div><div class="lk-chips"><span>Email</span><span>Password</span></div></div>
+            <div class="lk lk3"><div class="vis-row"><span class="vis-ic lg lg-zoom">Z</span><span class="t">Zoom</span><span class="vis-tag r">Email was leaked</span></div><div class="lk-chips"><span>Email</span><span>Password</span></div></div>
+            </div></div>
+            <div class="vis-more lk-more">+ 23 more in the full report</div>
           </div>
         </div>
         <h3>Leaked from companies</h3>
@@ -986,6 +1023,21 @@
   var started = false;
 
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // "Leaked from companies" sample: number climbs 0 -> 26 in step with the 10s CSS loop
+  (function(){
+    var el=document.getElementById('lkNum'); if(!el) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var CYC=10000, t0=performance.now();
+    function f(t){
+      var k=((t-t0)%CYC)/CYC, v;
+      if(k<0.06) v=0; else if(k<0.78) v=Math.round(26*(1-Math.pow(1-(k-0.06)/0.72,2.2))); else v=26;
+      if(k>0.96) v=26;
+      var txt=String(v); if(el.textContent!==txt) el.textContent=txt;
+      requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  })();
 
   // phone-only price drop: full price counts down to the real price, follows geo-price.js
   (function(){
