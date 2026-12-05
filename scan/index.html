@@ -511,17 +511,16 @@
   .web-fg .sr-saved{border-radius:7px; margin:0; padding:3px 7px;}
   .lisim .msim-cap .c2, .acsim .msim-cap .c2{}
   .founder-sec{padding-top:34px; padding-bottom:6px;}
-  .founder-card{position:relative; max-width:600px; margin:0 auto; border-radius:26px; overflow:hidden; aspect-ratio:1/1.02; box-shadow:0 24px 60px rgba(43,29,102,.22); background:#1A1240;}
-  .founder-card img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%;}
-  .founder-card .fc-panel{position:absolute; left:14px; right:14px; bottom:14px; z-index:2; padding:20px 22px 18px; border-radius:20px; background:#17102F; border:1px solid rgba(255,255,255,.1); color:#fff; box-shadow:0 10px 30px rgba(0,0,0,.35);}
-  .founder-card .fc-q{margin:0; font-family:'Inter',system-ui,sans-serif; font-size:15.5px; line-height:1.6; font-weight:500; color:#F4F1FF;}
-  .founder-card .fc-q::before{content:"\201C"; font-family:'Space Grotesk',sans-serif; font-size:40px; line-height:0; vertical-align:-13px; margin-right:4px; color:#9C84FF;}
-  .founder-card .fc-row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,.14);}
-  .founder-card .fc-name{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:#fff; line-height:1.25;}
-  .founder-card .fc-name span{display:block; font-family:'Inter',sans-serif; font-weight:500; font-size:12px; color:#C9C0EA; margin-top:1px;}
-  .founder-card .fc-btn{display:inline-flex; align-items:center; gap:6px; background:#fff; color:#2A1A7A; text-decoration:none; font-weight:600; font-size:12.5px; border-radius:999px; padding:9px 16px;}
-  .founder-card .fc-btn:hover{background:#EDE6FF;}
-  @media(max-width:480px){ .founder-card{aspect-ratio:auto; min-height:470px;} .founder-card .fc-panel{left:10px; right:10px; bottom:10px; padding:16px 16px 14px;} .founder-card .fc-q{font-size:14.5px;} }
+  .founder-card{max-width:680px; margin:0 auto; display:flex; align-items:center; gap:26px; padding:22px; border-radius:26px; background:var(--surface); border:1px solid var(--line); box-shadow:0 20px 50px rgba(43,29,102,.12);}
+  .founder-card img{width:210px; height:250px; flex-shrink:0; border-radius:18px; object-fit:cover; object-position:50% 16%; box-shadow:0 10px 26px rgba(43,29,102,.25);}
+  .founder-card .fc-panel{flex:1; min-width:0;}
+  .founder-card .fc-q{margin:0; font-family:'Inter',system-ui,sans-serif; font-size:15.5px; line-height:1.65; font-weight:500; color:var(--ink);}
+  .founder-card .fc-q::before{content:"\201C"; font-family:'Space Grotesk',sans-serif; font-size:40px; line-height:0; vertical-align:-13px; margin-right:4px; color:var(--purple);}
+  .founder-card .fc-row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--line);}
+  .founder-card .fc-name{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; color:var(--ink); line-height:1.25;}
+  .founder-card .fc-name span{display:block; font-family:'Inter',sans-serif; font-weight:500; font-size:12px; color:var(--ink-soft); margin-top:1px;}
+  .founder-card .fc-btn{display:inline-flex; align-items:center; gap:6px; background:var(--purple-mist); color:var(--purple-deep); text-decoration:none; font-weight:600; font-size:12.5px; border-radius:999px; padding:9px 16px;}
+  @media(max-width:600px){ .founder-card{flex-direction:column; align-items:stretch; gap:18px; padding:18px;} .founder-card img{width:100%; height:260px; object-position:50% 14%;} .founder-card .fc-q{font-size:14.5px;} }
   .faq{max-width:720px; margin:28px auto 0;}
   details{border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-bottom:10px; padding:0 18px;}
   summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:600; font-size:14.5px; display:flex; justify-content:space-between; gap:14px; align-items:center;}
@@ -672,9 +671,9 @@
 <section class="block founder-sec" aria-label="From the founder">
   <div class="wrap">
     <figure class="founder-card">
-      <img src="/scan/founder.webp" width="640" height="640" alt="Sid, founder of Scan My Shadow" loading="lazy" decoding="async">
+      <img src="/scan/founder.webp" width="210" height="250" alt="Sid, founder of Scan My Shadow" loading="lazy" decoding="async">
       <div class="fc-panel">
-        <blockquote class="fc-q" style="margin:0">I got scammed, and I needed to know how they knew so much about me. So I built Scan My Shadow: affordable, easy to understand, and clear on what to do next, so anyone can stay invisible to criminals.</blockquote>
+        <blockquote class="fc-q">I got scammed, and I needed to know how they knew so much about me. So I built Scan My Shadow: affordable, easy to understand, and clear on what to do next, so anyone can stay invisible to criminals.</blockquote>
         <div class="fc-row"><figcaption class="fc-name">Sid<span>Founder, Scan My Shadow</span></figcaption><a class="fc-btn" href="https://www.scanmyshadow.com/contact.html" target="_blank" rel="noopener">Message me &rarr;</a></div>
       </div>
     </figure>
