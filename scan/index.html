@@ -170,6 +170,70 @@
   .vis-note{font-size:12px; color:var(--ink-faint); text-align:center; max-width:560px; margin:18px auto 0; line-height:1.6;}
   .step-n{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--purple-deep); font-size:13px; letter-spacing:0.08em; margin-bottom:8px;}
 
+  /* how it works: animated phone */
+  .hiw{display:grid; grid-template-columns:270px 1fr; gap:56px; align-items:center; max-width:800px; margin:34px auto 0;}
+  .hiw-phone{position:relative; width:270px; height:340px; border-radius:36px; background:var(--surface); border:1.5px solid rgba(123,92,250,0.28); box-shadow:0 0 32px rgba(123,92,250,0.18), var(--shadow-lg); padding:16px 18px; overflow:hidden;}
+  .hiw-notch{width:64px; height:6px; border-radius:6px; background:var(--line); margin:0 auto 14px;}
+  .hiw-brand{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; text-align:center; color:var(--ink);}
+  .hiw-brand span{color:var(--purple-deep);}
+  .hiw-scene{position:absolute; left:20px; right:20px; top:84px; opacity:0;}
+  .hiw-q{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:19px; text-align:center; color:var(--ink); margin:22px 0;}
+  .hiw-btn{position:relative; overflow:hidden; background:var(--btn); color:#fff; border-radius:13px; padding:14px 10px; text-align:center; font-size:14px; font-weight:600; box-shadow:0 10px 24px rgba(123,92,250,0.32);}
+  .hiw-ripple{position:absolute; left:50%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:rgba(255,255,255,0.45); opacity:0;}
+  .hiw-tick{width:64px; height:64px; border-radius:50%; margin:34px auto 16px; background:var(--btn); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 10px rgba(123,92,250,0.12);}
+  .hiw-tick svg{width:30px; height:30px;}
+  .hiw-paid{text-align:center; font-weight:600; font-size:15px; color:var(--ink);}
+  .hiw-lbl{font-size:11.5px; font-weight:600; color:var(--ink-soft); margin:14px 0 6px;}
+  .hiw-field{border:1px solid var(--line); background:var(--bg); border-radius:11px; padding:11px 12px; font-size:14px; color:var(--ink); min-height:42px;}
+  .hiw-type{display:inline-block; white-space:nowrap; clip-path:inset(0 100% 0 0);}
+  .hiw-mail{margin-top:14px; border:1px solid var(--line); border-radius:16px; padding:14px; background:var(--surface); box-shadow:var(--shadow-lg);}
+  .hiw-mail-top{display:flex; gap:10px; align-items:center; margin-bottom:10px;}
+  .hiw-mail-top b{display:block; font-size:14px; color:var(--ink);}
+  .hiw-mail-top em{font-style:normal; font-size:11.5px; color:var(--ink-faint);}
+  .hiw-mail-ic{width:34px; height:34px; border-radius:10px; background:var(--purple-mist); color:var(--purple-deep); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .hiw-mail-ic svg{width:18px; height:18px;}
+  .hiw-mail-row{font-size:13.5px; color:var(--ink-soft); padding:7px 0; border-top:1px solid var(--line);}
+  .hiw-blur{display:inline-block; min-width:26px; margin-right:6px; padding:0 5px; border-radius:6px; background:var(--purple-mist); color:var(--purple-deep); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; text-align:center; filter:blur(2.5px);}
+  .hiw-steps{list-style:none; margin:0; padding:0;}
+  .hiw-step{display:flex; gap:14px; align-items:flex-start; padding:12px 0; opacity:.82;}
+  .hiw-step b{display:block; font-size:16px; color:var(--ink); margin-bottom:3px;}
+  .hiw-step p{font-size:14px; color:var(--ink-soft); line-height:1.5; margin:0;}
+  .hiw-n{width:30px; height:30px; border-radius:50%; flex-shrink:0; background:var(--purple-mist); color:var(--purple-deep); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;}
+  .how-cta{max-width:340px; margin-top:16px;}
+  .hiw.play .hiw-s1{animation:hiwS1 6.4s infinite;}
+  .hiw.play .hiw-s2{animation:hiwS2 6.4s infinite;}
+  .hiw.play .hiw-s3{animation:hiwS3 6.4s infinite;}
+  .hiw.play .hiw-s4{animation:hiwS4 6.4s infinite;}
+  .hiw.play .hiw-btn{animation:hiwTap 6.4s infinite;}
+  .hiw.play .hiw-ripple{animation:hiwRip 6.4s infinite;}
+  .hiw.play .hiw-tick{animation:hiwPop 6.4s infinite;}
+  .hiw.play .t1{animation:hiwT1 6.4s infinite;}
+  .hiw.play .t2{animation:hiwT2 6.4s infinite;}
+  .hiw.play .hiw-step:nth-child(1){animation:hiwL1 6.4s infinite;}
+  .hiw.play .hiw-step:nth-child(2){animation:hiwL2 6.4s infinite;}
+  .hiw.play .hiw-step:nth-child(3){animation:hiwL3 6.4s infinite;}
+  @keyframes hiwS1{0%{opacity:0;transform:translateY(8px)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes hiwS2{0%,24%{opacity:0;transform:translateY(8px)}28%,38%{opacity:1;transform:none}42%,100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes hiwS3{0%,40%{opacity:0;transform:translateY(8px)}44%,66%{opacity:1;transform:none}70%,100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes hiwS4{0%,68%{opacity:0;transform:translateY(10px)}73%,96%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes hiwTap{0%,12%{transform:scale(1)}15%{transform:scale(.95)}18%,100%{transform:scale(1)}}
+  @keyframes hiwRip{0%,13%{opacity:0;transform:scale(1)}15%{opacity:1;transform:scale(1)}22%,100%{opacity:0;transform:scale(14)}}
+  @keyframes hiwPop{0%,25%{transform:scale(.4)}30%{transform:scale(1.08)}33%,100%{transform:scale(1)}}
+  @keyframes hiwT1{0%,45%{clip-path:inset(0 100% 0 0)}53%,100%{clip-path:inset(0 0 0 0)}}
+  @keyframes hiwT2{0%,54%{clip-path:inset(0 100% 0 0)}63%,100%{clip-path:inset(0 0 0 0)}}
+  @keyframes hiwL1{0%,40%{opacity:1}43%,100%{opacity:.82}}
+  @keyframes hiwL2{0%,41%{opacity:.82}44%,67%{opacity:1}70%,100%{opacity:.82}}
+  @keyframes hiwL3{0%,68%{opacity:.82}71%,98%{opacity:1}100%{opacity:.82}}
+  @media(max-width:820px){
+    .hiw{grid-template-columns:1fr; gap:26px; justify-items:center;}
+    .hiw-side{width:100%; max-width:420px;}
+    .how-cta{max-width:none;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hiw .hiw-s4{opacity:1; animation:none!important;}
+    .hiw .hiw-step{opacity:1; animation:none!important;}
+    .hiw .hiw-scene:not(.hiw-s4){animation:none!important; opacity:0;}
+  }
   .faq{max-width:720px; margin:28px auto 0;}
   details{border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-bottom:10px; padding:0 18px;}
   summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:600; font-size:14.5px; display:flex; justify-content:space-between; gap:14px; align-items:center;}
@@ -263,56 +327,87 @@
     <p class="lead">Findings come from public sources and breach data tied to your own phone and email.</p>
     <div class="grid3">
       <div class="tile">
-        <div class="vis" role="img" aria-label="Example from a real report: 22 accounts found, including usernames, profile names and account activity since 2013">
-          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Accounts</span></div>
+        <div class="vis" role="img" aria-label="Example from a real report: 22 accounts linked to one email, including usernames, names and activity since 2013">
+          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Your accounts</span></div>
           <div class="vis-body">
-            <div class="vis-head"><span class="vis-num">22</span><span class="vis-lab">accounts found</span></div>
+            <div class="vis-head"><span class="vis-num">22</span><span class="vis-lab">accounts linked to this email</span></div>
             <div class="vis-row"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span class="t">s&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span><span class="vis-tag">Username</span></div>
-            <div class="vis-row"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10h5M8 14h8"/></svg></span><span class="t">S&bull;&bull;&bull;&bull; G&bull;&bull;&bull;&bull;</span><span class="vis-tag">Profile name</span></div>
-            <div class="vis-row"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="t">Active since 2013</span><span class="vis-tag">Activity</span></div>
+            <div class="vis-row"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10h5M8 14h8"/></svg></span><span class="t">S&bull;&bull;&bull;&bull; G&bull;&bull;&bull;&bull;</span><span class="vis-tag">Name</span></div>
+            <div class="vis-row"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="t">Active since 2013</span><span class="vis-tag">Last active</span></div>
           </div>
         </div>
-        <h3>Accounts and profiles</h3>
-        <p>Old and forgotten accounts, profiles and linked apps connected to your phone or email.</p>
+        <h3>Accounts you may have forgotten</h3>
+        <p>Old sign-ups and profiles on websites and apps that are tied to your phone number or email.</p>
       </div>
       <div class="tile">
-        <div class="vis" role="img" aria-label="Example from a real report: 26 past data leaks found, including Canva, LinkedIn and Zoom">
-          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Data leaks</span></div>
+        <div class="vis" role="img" aria-label="Example from a real report: 26 company leaks had one email, including Canva, LinkedIn and Zoom">
+          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Leaked from companies</span></div>
           <div class="vis-body">
-            <div class="vis-head"><span class="vis-num">26</span><span class="vis-lab">past data leaks found</span></div>
-            <div class="vis-row"><span class="vis-ic">C</span><span class="t">Canva</span><span class="vis-tag r">Email exposed</span></div>
-            <div class="vis-row"><span class="vis-ic">in</span><span class="t">LinkedIn</span><span class="vis-tag r">Email exposed</span></div>
-            <div class="vis-row"><span class="vis-ic">Z</span><span class="t">Zoom</span><span class="vis-tag r">Email exposed</span></div>
+            <div class="vis-head"><span class="vis-num">26</span><span class="vis-lab">company leaks had your email</span></div>
+            <div class="vis-row"><span class="vis-ic">C</span><span class="t">Canva</span><span class="vis-tag r">Email was leaked</span></div>
+            <div class="vis-row"><span class="vis-ic">in</span><span class="t">LinkedIn</span><span class="vis-tag r">Email was leaked</span></div>
+            <div class="vis-row"><span class="vis-ic">Z</span><span class="t">Zoom</span><span class="vis-tag r">Email was leaked</span></div>
             <div class="vis-more">+ 23 more in the full report</div>
           </div>
         </div>
-        <h3>Password and data leaks</h3>
-        <p>Which breaches your details appeared in, and what was exposed in each one.</p>
+        <h3>Leaked from companies</h3>
+        <p>Past hacks where your details were stolen, and which details were taken from each one.</p>
       </div>
       <div class="tile">
         <div class="vis">
-          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Location signal</span></div>
+          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Places found</span></div>
           <div class="vis-map">
             <img id="mapImg" src="/rishikesh.webp" width="800" height="300" loading="lazy" alt="Redacted map from a real report showing an approximate location area in Rishikesh, India">
             <span class="vis-pin" aria-hidden="true"></span>
-            <div class="ov"><b>Location found</b><strong id="mapCity">Rishikesh, India</strong><small>Exact point hidden</small></div>
+            <div class="ov"><b>Place found</b><strong id="mapCity">Rishikesh, India</strong><small>Exact spot hidden in this example</small></div>
           </div>
         </div>
-        <h3>Location signals and next steps</h3>
-        <p>Map locations that may be linked to you, plus clear steps to lock down what you find.</p>
+        <h3>Places linked to you online</h3>
+        <p>Places that show up online next to your phone or email, such as Google Maps activity. We show only the approximate area, with simple steps to fix what you find.</p>
       </div>
     </div>
     <p class="vis-note">Examples come from a real report, with personal details removed. Your results may show more or less, depending on what is publicly available.</p>
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="how">
   <div class="wrap">
-    <h2 class="title">How it works</h2>
-    <div class="grid3">
-      <div class="tile"><div class="step-n">STEP 1</div><h3>Pay securely</h3><p>One-time payment through Razorpay. No account, no subscription.</p></div>
-      <div class="tile"><div class="step-n">STEP 2</div><h3>Confirm your details</h3><p>Enter your phone number and email on the next page. We scan 1,500+ sources.</p></div>
-      <div class="tile"><div class="step-n">STEP 3</div><h3>Get your report</h3><p>A clear PDF lands in your inbox in about 5 minutes. Your scan data is then deleted.</p></div>
+    <h2 class="title">Three steps, a few minutes</h2>
+    <div class="hiw" id="hiw">
+      <div class="hiw-phone" aria-hidden="true">
+        <div class="hiw-notch"></div>
+        <div class="hiw-brand">Scan My <span>Shadow</span></div>
+        <div class="hiw-scene hiw-s1">
+          <div class="hiw-q">How exposed am I?</div>
+          <div class="hiw-btn">Check my full exposure<i class="hiw-ripple"></i></div>
+        </div>
+        <div class="hiw-scene hiw-s2">
+          <div class="hiw-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="hiw-paid">One-time payment</div>
+        </div>
+        <div class="hiw-scene hiw-s3">
+          <div class="hiw-lbl">Phone number</div>
+          <div class="hiw-field"><span class="hiw-type t1">&bull;&bull;&bull;&bull;&bull; &bull;&bull;210</span></div>
+          <div class="hiw-lbl">Email</div>
+          <div class="hiw-field"><span class="hiw-type t2">you@example.com</span></div>
+        </div>
+        <div class="hiw-scene hiw-s4">
+          <div class="hiw-mail">
+            <div class="hiw-mail-top"><span class="hiw-mail-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>Your report is ready</b><em>Scan My Shadow &middot; just now</em></span></div>
+            <div class="hiw-mail-row"><b class="hiw-blur">12</b> leaks found</div>
+            <div class="hiw-mail-row"><b class="hiw-blur">4</b> locations</div>
+            <div class="hiw-mail-row"><b class="hiw-blur">9</b> old accounts</div>
+          </div>
+        </div>
+      </div>
+      <div class="hiw-side">
+        <ol class="hiw-steps">
+          <li class="hiw-step"><span class="hiw-n">1</span><div><b>Start your full scan</b><p>One-time payment. No account, no app.</p></div></li>
+          <li class="hiw-step"><span class="hiw-n">2</span><div><b>Enter your phone + email</b><p>On a secure form right after payment. Takes about ten seconds.</p></div></li>
+          <li class="hiw-step"><span class="hiw-n">3</span><div><b>Get your report in about 5 minutes</b><p>A clear PDF in your inbox: what was found, where, and what to do next.</p></div></li>
+        </ol>
+        <button type="button" class="btn how-cta" id="howBtn">Check my full exposure &middot; <span class="price-tag">$9.99</span> &rarr;</button>
+      </div>
     </div>
   </div>
 </section>
@@ -467,20 +562,20 @@
             } else { go(); }
           }catch(e){ go(); }
         },
-        modal: { ondismiss: function(){ track('payment_window_close',{currency:data.currency}); resetBtn(); } }
+        modal: { ondismiss: function(){ track('ad_payment_window_close',{currency:data.currency}); resetBtn(); } }
       };
       var rzp = new Razorpay(options);
       rzp.on('payment.failed', function(r){
-        track('payment_failed',{currency:data.currency, reason:(r&&r.error&&r.error.reason)||'unknown', source:(r&&r.error&&r.error.source)||'unknown'});
+        track('ad_payment_failed',{currency:data.currency, reason:(r&&r.error&&r.error.reason)||'unknown', source:(r&&r.error&&r.error.source)||'unknown'});
         resetBtn();
         alert('Payment could not be completed. Please try again.');
       });
       rzp.open();
-      track('payment_window_open',{currency:data.currency});
+      track('ad_payment_window_open',{currency:data.currency});
     })
     .catch(function(err){
       console.error(err);
-      track('payment_start_failed',{currency:cur()});
+      track('ad_payment_start_failed',{currency:cur()});
       resetBtn();
       alert('Could not start payment right now. Please try again in a moment.');
     });
@@ -506,6 +601,20 @@
     btn.textContent = 'Preparing your scan...';
     setTimeout(startPayment, 700);
   });
+
+
+  // how it works: animate only while visible; button scrolls to the form
+  (function(){
+    var h = document.getElementById('hiw');
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ h.classList.toggle('play', e.isIntersecting); }); }, {threshold:0.25}).observe(h);
+    } else { h.classList.add('play'); }
+    document.getElementById('howBtn').addEventListener('click', function(){
+      track('ad_landing_how_cta',{currency:cur()});
+      document.getElementById('scanCard').scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(function(){ document.getElementById('scanEmail').focus({preventScroll:true}); }, 450);
+    });
+  })();
 
   // bottom button: bring the visitor back to the form
   document.getElementById('bottomBtn').addEventListener('click', function(){
