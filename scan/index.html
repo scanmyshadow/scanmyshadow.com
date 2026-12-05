@@ -127,6 +127,17 @@
   .btn:hover{background:var(--btn-hover);}
   .btn:active{transform:scale(0.985);}
   .btn[disabled]{opacity:.75; cursor:default;}
+  .btn.locked[disabled]{opacity:1; background:#CFCBDD; color:#5E5A72; box-shadow:none; cursor:not-allowed;}
+  html[data-theme="dark"] .btn.locked[disabled]{background:#3A3450; color:#B4AECB;}
+  .agree{display:flex; gap:12px; align-items:flex-start; margin:2px 0 14px; padding:13px 14px; background:var(--purple-mist); border:1.5px solid var(--purple); border-radius:14px; cursor:pointer; font-size:12.5px; font-weight:400; line-height:1.5; color:var(--ink);}
+  .agree input{appearance:none; -webkit-appearance:none; flex-shrink:0; width:24px; height:24px; margin:0; border:2px solid var(--purple); border-radius:7px; background:var(--surface); cursor:pointer; display:grid; place-content:center; transition:background .15s;}
+  .agree input::after{content:""; width:6px; height:12px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg) scale(0); margin-top:-2px; transition:transform .15s;}
+  .agree input:checked{background:var(--purple);}
+  .agree input:checked::after{transform:rotate(45deg) scale(1);}
+  .agree input:focus-visible{outline:3px solid rgba(123,92,250,.45); outline-offset:2px;}
+  .agree a{color:var(--purple-deep); text-decoration:underline; font-weight:600;}
+  .agree.bad{border-color:var(--danger);}
+  .lock-hint{font-size:12px; color:var(--ink-soft); text-align:center; margin-top:8px;}
   .card-note{font-size:12px; color:var(--ink-soft); text-align:center; margin-top:12px; line-height:1.55;}
   .consent{font-size:12px; color:var(--ink-faint); text-align:center; margin-top:10px; line-height:1.55;}
   .secure{display:flex; align-items:center; justify-content:center; gap:7px; margin-top:12px; font-size:12px; color:var(--ink-soft);}
@@ -254,14 +265,16 @@
   .plan-dots button.on{width:22px; border-radius:6px; background:var(--purple);}
   @media(max-width:820px){ .plan-car{margin:0 -20px; padding:4px 20px 10px; scroll-padding:0 20px;} .plan-slide{flex-basis:88%;} }
 
-  .swipe-dots{display:none;}
+  .grid3.swipe{position:relative; display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 0 14px; scrollbar-width:none; overscroll-behavior-x:contain; scroll-behavior:smooth;}
+  .grid3.swipe::-webkit-scrollbar{display:none;}
+  .grid3.swipe .tile{flex:0 0 40%; scroll-snap-align:center; min-width:0;}
+  .swipe-dots{display:flex; justify-content:center; gap:8px; margin-top:4px;}
+  .swipe-dots button{width:7px; height:7px; padding:0; border:0; border-radius:50%; background:var(--line); cursor:pointer; transition:width .25s ease, background .25s ease; position:relative;}
+  .swipe-dots button::after{content:""; position:absolute; inset:-10px;}
+  .swipe-dots button.on{width:22px; border-radius:6px; background:var(--purple);}
   @media(max-width:860px){
-    .grid3.swipe{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; margin-left:-20px; margin-right:-20px; padding:4px 20px 14px; scroll-padding:0 20px; scrollbar-width:none; overscroll-behavior-x:contain;}
-    .grid3.swipe::-webkit-scrollbar{display:none;}
-    .grid3.swipe .tile{flex:0 0 84%; max-width:340px; scroll-snap-align:center;}
-    .swipe-dots{display:flex; justify-content:center; gap:8px; margin-top:4px;}
-    .swipe-dots i{width:7px; height:7px; border-radius:50%; background:var(--line); transition:width .25s ease, background .25s ease;}
-    .swipe-dots i.on{width:22px; border-radius:6px; background:var(--purple);}
+    .grid3.swipe{margin-left:-20px; margin-right:-20px; padding:4px 20px 14px; scroll-padding:0 20px;}
+    .grid3.swipe .tile{flex-basis:84%; max-width:340px;}
   }
   .faq{max-width:720px; margin:28px auto 0;}
   details{border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-bottom:10px; padding:0 18px;}
@@ -338,10 +351,11 @@
           <input type="tel" id="scanPhone" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210">
           <div class="err" id="phoneErr">Please enter a valid phone number.</div>
         </div>
-        <button type="submit" class="btn" id="scanBtn">Start my scan</button>
+        <label class="agree" id="agreeBox" for="agree"><input type="checkbox" id="agree"><span>I agree that Scan My Shadow may use the email and phone number I enter to run this scan and prepare my report, as explained in the <a href="https://legal.scanmyshadow.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I also accept the <a href="https://legal.scanmyshadow.com/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="https://legal.scanmyshadow.com/refund.html" target="_blank" rel="noopener">Refund Policy</a>. I can withdraw my consent at any time.</span></label>
+        <button type="submit" class="btn locked" id="scanBtn" disabled>Start my scan</button>
+        <p class="lock-hint" id="lockHint">Tick the box above to continue.</p>
       </form>
       <p class="card-note" id="cardNote">You'll confirm these details on the next step, right after secure payment.</p>
-      <p class="consent">By continuing, you agree to our <a href="https://legal.scanmyshadow.com/terms.html" target="_blank" rel="noopener">Terms</a>, <a href="https://legal.scanmyshadow.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://legal.scanmyshadow.com/refund.html" target="_blank" rel="noopener">Refund Policy</a>.</p>
       <div class="secure">
         <svg viewBox="0 0 24 24" fill="none"><path d="M18.5 3L14 10.5H18L9.5 21L12 13.5H8L12.5 3H18.5Z" fill="#528FF0"/></svg>
         <span>Secure payment via Razorpay &bull; Apple Pay</span>
@@ -367,7 +381,6 @@
         <h3>Places linked to you online</h3>
         <p>Places that show up online next to your phone or email, such as Google Maps activity. We show only the approximate area, with simple steps to fix what you find.</p>
       </div>
-    </div>
       <div class="tile">
         <div class="vis" role="img" aria-label="Example from a real report: 26 company leaks had one email, including Canva, LinkedIn and Zoom">
           <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Leaked from companies</span></div>
@@ -395,7 +408,8 @@
         <h3>Accounts you may have forgotten</h3>
         <p>Old sign-ups and profiles on websites and apps that are tied to your phone number or email.</p>
       </div>
-    <div class="swipe-dots" id="reportDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="swipe-dots" id="reportDots"><button type="button" class="on" aria-label="Show places example"></button><button type="button" aria-label="Show leaks example"></button><button type="button" aria-label="Show accounts example"></button></div>
     <p class="vis-note">Examples come from a real report, with personal details removed. Your results may show more or less, depending on what is publicly available.</p>
   </div>
 </section>
@@ -606,7 +620,17 @@
   var btn = document.getElementById('scanBtn');
   var note = document.getElementById('cardNote');
 
-  function resetBtn(){ btn.disabled = false; btn.textContent = 'Start my scan'; paymentInProgress = false; }
+  var agree = document.getElementById('agree'), hint = document.getElementById('lockHint');
+  function syncLock(){
+    var on = agree.checked;
+    btn.classList.toggle('locked', !on);
+    btn.disabled = !on || paymentInProgress;
+    hint.style.display = on ? 'none' : '';
+    if(on) document.getElementById('agreeBox').classList.remove('bad');
+  }
+  agree.addEventListener('change', function(){ syncLock(); if(agree.checked) track('ad_landing_consent_ticked',{currency:cur()}); });
+  function resetBtn(){ paymentInProgress = false; btn.textContent = 'Start my scan'; syncLock(); }
+  syncLock();
 
   function startPayment(){
     if(paymentInProgress) return;
@@ -674,6 +698,7 @@
   document.getElementById('scanForm').addEventListener('submit', function(e){
     e.preventDefault();
     if(paymentInProgress) return;
+    if(!agree.checked){ document.getElementById('agreeBox').classList.add('bad'); agree.focus(); return; }
     var emailEl = document.getElementById('scanEmail'), phoneEl = document.getElementById('scanPhone');
     var email = emailEl.value.trim(), phone = phoneEl.value.trim();
     var okE = emailRe.test(email), okP = validPhone(phone);
@@ -691,20 +716,21 @@
 
 
 
-  // report cards: swipe on phones, dots follow the swipe
+  // report cards carousel: dots follow swipe and are clickable
   (function(){
-    var box = document.getElementById('reportCards'), dots = document.querySelectorAll('#reportDots i');
+    var box = document.getElementById('reportCards'), dots = document.querySelectorAll('#reportDots button');
     if(!box || !dots.length) return;
     var tiles = box.querySelectorAll('.tile'), tick = false;
     function upd(){
       tick = false;
       var mid = box.scrollLeft + box.clientWidth / 2, best = 0, bd = 1e9;
       tiles.forEach(function(t,i){ var d = Math.abs(t.offsetLeft + t.offsetWidth/2 - mid); if(d < bd){ bd = d; best = i; } });
+      if(box.scrollLeft <= 2) best = 0; else if(box.scrollLeft + box.clientWidth >= box.scrollWidth - 2) best = dots.length - 1;
       dots.forEach(function(d,i){ d.classList.toggle('on', i === best); });
     }
     box.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
+    dots.forEach(function(d,i){ d.addEventListener('click', function(){ box.scrollTo({left: tiles[i].offsetLeft - (box.clientWidth - tiles[i].offsetWidth)/2, behavior:'smooth'}); }); });
   })();
-
 
   // plan steps carousel: dots follow swipe and are clickable
   (function(){
@@ -715,6 +741,7 @@
       tick = false;
       var mid = box.scrollLeft + box.clientWidth / 2, best = 0, bd = 1e9;
       slides.forEach(function(t,i){ var d = Math.abs(t.offsetLeft + t.offsetWidth/2 - mid); if(d < bd){ bd = d; best = i; } });
+      if(box.scrollLeft <= 2) best = 0; else if(box.scrollLeft + box.clientWidth >= box.scrollWidth - 2) best = dots.length - 1;
       dots.forEach(function(d,i){ d.classList.toggle('on', i === best); });
     }
     box.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
