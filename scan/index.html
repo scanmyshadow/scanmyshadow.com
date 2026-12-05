@@ -569,6 +569,77 @@
     .grid3{grid-template-columns:1fr;}
     .top-note{display:none;}
   }
+
+  .sub-short,.pdm{display:none;}
+  @media(max-width:600px){
+    .sub .sub-long{display:none;} .sub .sub-short{display:inline;}
+    .sub{font-size:16px; margin-top:14px;}
+    /* pills: staggered pop-in, moving icons, light sweep */
+    .pills{position:relative;}
+    .pills::after{content:""; position:absolute; inset:0; background:linear-gradient(105deg,transparent 35%,rgba(139,111,255,.18) 50%,transparent 65%); transform:translateX(-100%); animation:pSweep 4.5s ease-in-out 1.6s infinite; pointer-events:none;}
+    .pill{opacity:0; transform:translateY(8px); animation:pIn .5s cubic-bezier(.2,1.2,.4,1) forwards;}
+    .pill:nth-child(2){animation-delay:.12s;} .pill:nth-child(3){animation-delay:.24s;}
+    .pill:nth-child(1) svg path{transform-origin:12px 12px; animation:pClock 3s linear infinite;}
+    .pill:nth-child(2) svg path{animation:pLock 3s ease-in-out infinite;}
+    .pill:nth-child(3) svg path{stroke-dasharray:24; stroke-dashoffset:24; animation:pCheck 3s ease-in-out infinite;}
+    .pill svg{animation:pGlow 3s ease-in-out infinite;}
+    .pill:nth-child(2) svg{animation-delay:1s;} .pill:nth-child(3) svg{animation-delay:2s;}
+    /* card top */
+    .price-row{display:none;}
+    .card-tag{position:relative;}
+    .card-tag::after{content:""; width:7px; height:7px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 0 rgba(34,197,94,.6); animation:pPing 2s ease-out infinite; margin-left:2px;}
+    .hero .card h2{font-size:23px;}
+    .pdm{display:block; position:relative; overflow:hidden; text-align:center; margin:16px 0 18px; padding:16px 12px 14px; border-radius:18px; border:1px solid color-mix(in srgb,var(--purple) 35%,var(--line));
+      background:radial-gradient(90% 100% at 50% 0%,color-mix(in srgb,var(--purple) 20%,transparent),transparent 70%),var(--bg-tint);}
+    .pdm::before{content:""; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,transparent,#8B6FFF,#22C55E,transparent); animation:pScan 2.8s ease-in-out infinite;}
+    .pdm-lbl{display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--purple-deep);}
+    .pdm-dot{width:6px; height:6px; border-radius:50%; background:var(--purple); animation:pPing 2s ease-out infinite;}
+    .pdm-wrap{position:relative; display:block; width:max-content; margin:4px auto 6px;}
+    .pdm-num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:50px; line-height:1.05; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:var(--ink);}
+    .pdm-slash{position:absolute; left:-6%; right:-6%; top:52%; height:4px; border-radius:4px; background:var(--danger); transform:scaleX(0) rotate(-8deg); transform-origin:left; opacity:0;}
+    .pdm.go .pdm-slash{opacity:1; animation:pSlash .35s ease-out .15s forwards, pFade .3s ease-in 1.15s forwards;}
+    .pdm-chip{display:inline-block; font-size:13px; font-weight:700; color:#fff; background:linear-gradient(90deg,#16A34A,#15803D); padding:6px 13px; border-radius:999px; opacity:0; transform:translateY(6px) scale(.9); transition:all .45s cubic-bezier(.2,1.4,.4,1);}
+    .pdm-was{font-size:12.5px; color:var(--ink-soft); margin-top:8px; opacity:0; transition:opacity .4s;}
+    .pdm-was s{text-decoration-thickness:2px; text-decoration-color:var(--danger);}
+    .pdm.done .pdm-chip{opacity:1; transform:none; box-shadow:0 8px 22px -6px rgba(22,163,74,.55);}
+    .pdm.done .pdm-was{opacity:1;}
+  }
+  @keyframes pIn{to{opacity:1; transform:none;}}
+  @keyframes pSweep{0%{transform:translateX(-100%);} 45%,100%{transform:translateX(100%);}}
+  @keyframes pClock{to{transform:rotate(360deg);}}
+  @keyframes pLock{0%,60%,100%{transform:translateY(0);} 70%{transform:translateY(-2.5px);} 80%{transform:translateY(0);}}
+  @keyframes pCheck{0%{stroke-dashoffset:24;} 30%,85%{stroke-dashoffset:0;} 100%{stroke-dashoffset:24;}}
+  @keyframes pGlow{0%,70%,100%{box-shadow:inset 0 0 0 1px rgba(123,92,250,.22);} 20%{box-shadow:inset 0 0 0 1px rgba(123,92,250,.5),0 0 14px 2px rgba(123,92,250,.45);}}
+  @keyframes pPing{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55);} 100%{box-shadow:0 0 0 8px rgba(34,197,94,0);}}
+  @keyframes pScan{0%{transform:translateX(-100%);} 100%{transform:translateX(100%);}}
+  @keyframes pSlash{to{transform:scaleX(1) rotate(-8deg);}}
+  @keyframes pFade{to{opacity:0;}}
+  @media(prefers-reduced-motion:reduce){
+    .pills::after,.pdm::before,.card-tag::after,.pdm-dot,.pill svg,.pill svg path{animation:none !important;}
+    .pill{opacity:1; transform:none; animation:none;} .pill:nth-child(3) svg path{stroke-dashoffset:0;}
+  }
+
+  .pch{display:none;}
+  @media(max-width:600px){
+    .pdm{margin-bottom:12px;}
+    .pch{display:grid; grid-template-columns:1fr 1.12fr; gap:10px; margin:0 0 20px;}
+    .pch > div{position:relative; border-radius:16px; padding:12px 11px;}
+    .pch-no{background:var(--bg-tint); border:1.5px dashed var(--line);}
+    .pch-yes{background:var(--purple-mist); border:2px solid var(--purple); box-shadow:0 14px 30px -14px rgba(91,61,228,.6); animation:pYes 3s ease-in-out 2s infinite;}
+    .pch-h{font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft);}
+    .pch-yes .pch-h{color:var(--purple-deep);}
+    .pch-p{font:700 21px/1.15 'Space Grotesk',sans-serif; margin:3px 0 7px; color:var(--ink);}
+    .pch-no .pch-p{color:var(--ink-soft);}
+    .pch-yes .pch-p{color:var(--ok);}
+    .pch ul{list-style:none; display:grid; gap:6px; font-size:12px; line-height:1.4;}
+    .pch li{display:flex; gap:6px;}
+    .pch li::before{flex:0 0 auto; font-weight:700;}
+    .pch-no li{color:var(--ink-soft);} .pch-no li::before{content:"\2715"; color:var(--danger);}
+    .pch-yes li{color:var(--ink);} .pch-yes li::before{content:"\2713"; color:var(--ok);}
+    .pch-best{position:absolute; top:-10px; right:10px; font-size:10.5px; font-weight:700; color:#fff; background:#5B3DE4; padding:3px 8px; border-radius:999px;}
+  }
+  @keyframes pYes{0%,70%,100%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6);} 25%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6),0 0 0 4px rgba(123,92,250,.22);}}
+  @media(prefers-reduced-motion:reduce){ .pch-yes{animation:none;} }
 </style>
 </head>
 <body>
@@ -598,7 +669,7 @@
     <div>
       <span class="eyebrow">Phone + email exposure scan</span>
       <h1>Right now, strangers can find your <span class="accent">phone number and email online</span></h1>
-      <p class="sub">Old accounts and leaked passwords stay public for years. Scammers search for them and buy them, and that's how scam calls and WhatsApp messages reach you. Find your leaked information and stop it. Your plain-English report arrives in about 5 minutes, with steps to manage what we find.</p>
+      <p class="sub"><span class="sub-long">Old accounts and leaked passwords stay public for years. Scammers search for them and buy them, and that's how scam calls and WhatsApp messages reach you. Find your leaked information and stop it. Your plain-English report arrives in about 5 minutes, with steps to manage what we find.</span><span class="sub-short">Scammers buy leaked phone numbers and emails. See what's out there about you, and how to stop it.</span></p>
       <div class="pills">
         <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Report in ~5 minutes</span>
         <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>We don't store your data</span>
@@ -613,6 +684,25 @@
       </span>
       <h2>Start your private scan</h2>
       <div class="price-row"><span class="price-tag">$9.99</span><span class="once">one-time</span></div>
+      <div class="pdm" id="pdm" aria-label="Introductory price">
+        <div class="pdm-lbl"><span class="pdm-dot" aria-hidden="true"></span>Introductory price</div>
+        <div class="pdm-wrap"><span class="pdm-num" id="pdmNum">$9.99</span><span class="pdm-slash" aria-hidden="true"></span></div>
+        <div class="pdm-chip">You save <span id="pdmSave">$10</span> &middot; 50% off</div>
+        <div class="pdm-was">Regular price <s id="pdmWas">$19.99</s> &middot; one-time</div>
+      </div>
+      <div class="pch" aria-label="Your two choices">
+        <div class="pch-no">
+          <div class="pch-h">Do nothing</div>
+          <div class="pch-p">Free</div>
+          <ul><li>Leaks stay public for years</li><li>Scam calls keep coming</li><li>You never know how</li></ul>
+        </div>
+        <div class="pch-yes">
+          <span class="pch-best">Best choice</span>
+          <div class="pch-h">Scan now</div>
+          <div class="pch-p">50% off</div>
+          <ul><li>See every leak in 5 min</li><li>Steps to stop it</li><li>We don't store your data</li></ul>
+        </div>
+      </div>
       <form id="scanForm" novalidate autocomplete="off">
         <div class="field">
           <label for="scanEmail">Your email</label>
@@ -860,6 +950,7 @@
     <div class="faq">
       <details><summary>Is it legal to check my own phone number and email?</summary><p>Yes. Every scan is consent-first and built for checking your own information, or for someone who has asked for your help.</p></details>
       <details><summary>What happens to my phone number and email?</summary><p>They are used only to run your scan and build your report. We don't store your data.</p></details>
+      <details><summary>Who else sees my report?</summary><p>Your report is created automatically. No one reviews it before it reaches you.</p></details>
       <details><summary>How long does it take?</summary><p>Reports usually arrive in about 5 minutes, straight to your inbox.</p></details>
       <details><summary>What if something goes wrong?</summary><p>If a system error stops your report, you get a free re-scan or a full refund. See the <a href="https://legal.scanmyshadow.com/refund.html" target="_blank" rel="noopener">Refund Policy</a>.</p></details>
     </div>
@@ -897,6 +988,29 @@
   var started = false;
 
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // phone-only price drop: full price counts down to the real price, follows geo-price.js
+  (function(){
+    var box=document.getElementById('pdm'); if(!box) return;
+    var num=document.getElementById('pdmNum'), was=document.getElementById('pdmWas'), save=document.getElementById('pdmSave');
+    var P={INR:{a:998,b:498,d:0,s:'\u20b9',save:'\u20b9500'},USD:{a:19.99,b:9.99,d:2,s:'$',save:'$10'}};
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, raf, last='';
+    function run(){
+      var c=window.SMS_CURRENCY||'INR'; if(c===last) return; last=c; var p=P[c];
+      was.textContent=p.s+p.a.toFixed(p.d); save.textContent=p.save;
+      cancelAnimationFrame(raf); box.classList.remove('go','done');
+      if(reduce || box.offsetParent===null){ num.textContent=p.s+p.b.toFixed(p.d); box.classList.add('done'); return; }
+      void box.offsetWidth; num.textContent=p.s+p.a.toFixed(p.d); box.classList.add('go');
+      var t0=null;
+      function step(t){ if(!t0) t0=t; var k=Math.min(1,Math.max(0,(t-t0-550)/900)), e=1-Math.pow(1-k,3);
+        num.textContent=p.s+(p.a+(p.b-p.a)*e).toFixed(p.d);
+        if(k<1) raf=requestAnimationFrame(step); else box.classList.add('done'); }
+      raf=requestAnimationFrame(step);
+    }
+    run();
+    var tag=document.querySelector('.price-tag');
+    if(tag && window.MutationObserver) new MutationObserver(run).observe(tag,{childList:true,characterData:true,subtree:true});
+  })();
 
   // location example follows the visitor's market: India sees Rishikesh, everyone else sees Buenos Aires
   (function(){
