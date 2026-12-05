@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Check Your Phone Number and Email Exposure | Scan My Shadow</title>
-<meta name="description" content="A private scan of your phone number and email across 1,500+ sources. Report in about 5 minutes. Your scan data is deleted after delivery.">
+<meta name="description" content="A private scan of your phone number and email across 1,500+ sources. Report in about 5 minutes. We don't store your data.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://www.scanmyshadow.com/scan/">
@@ -69,7 +69,7 @@
   html[data-theme="dark"]{
     --bg:#0F0D17; --bg-tint:#17131F; --surface:#1B1726; --ink:#F5F3FA; --ink-soft:#B8B4CC; --ink-faint:#9D99B5;
     --purple:#8B6FFF; --purple-deep:#B39DFF; --purple-mist:#241E38; --line:#2A2438;
-    --btn:#6B4DF0; --btn-hover:#7C61FF; --ov:rgba(27,23,38,.95);
+    --btn:#6B4DF0; --btn-hover:#5C3FE0; --ov:rgba(27,23,38,.95);
     --ok:#22C55E; --danger:#F87171;
     --shadow-sm:0 2px 8px rgba(0,0,0,0.35); --shadow-lg:0 30px 80px rgba(0,0,0,0.55);
   }
@@ -123,6 +123,29 @@
   .field input.bad{border-color:var(--danger);}
   .err{display:none; font-size:12px; color:var(--danger); margin-top:5px;}
   .err.show{display:block;}
+  .field{position:relative;}
+  .phone-combo{display:flex; align-items:stretch; width:100%; background:var(--bg-tint); border:1.5px solid var(--line); border-radius:12px; overflow:hidden; transition:border-color .2s, box-shadow .2s;}
+  .phone-combo:focus-within{border-color:var(--purple); box-shadow:0 0 0 4px rgba(123,92,250,0.12); background:var(--surface);}
+  .phone-combo.bad{border-color:var(--danger);}
+  .cc-btn{display:flex; align-items:center; gap:6px; flex:0 0 auto; border:0; border-right:1.5px solid var(--line); background:transparent; padding:0 10px 0 13px; cursor:pointer; font-family:'Inter',sans-serif; font-size:14.5px; font-weight:600; color:var(--ink);}
+  .cc-btn:hover{background:var(--purple-mist);}
+  .cc-btn:focus-visible{outline:3px solid rgba(123,92,250,.45); outline-offset:-3px;}
+  .cc-iso{font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--purple-deep); background:var(--purple-mist); border-radius:6px; padding:3px 6px;}
+  .cc-chev{width:13px; height:13px; color:var(--ink-faint); transition:transform .2s;}
+  .cc-btn[aria-expanded="true"] .cc-chev{transform:rotate(180deg);}
+  .phone-combo input#scanPhone{flex:1; min-width:0; border:0; background:transparent; border-radius:0; box-shadow:none; padding:14px 14px;}
+  .phone-combo input#scanPhone:focus{box-shadow:none; background:transparent;}
+  .cc-dd{position:absolute; left:0; right:0; top:calc(100% - 4px); z-index:30; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-lg); overflow:hidden; opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .15s, transform .15s, visibility .15s;}
+  .cc-dd.open{opacity:1; visibility:visible; transform:none;}
+  .cc-search{display:flex; align-items:center; gap:8px; padding:11px 13px; border-bottom:1px solid var(--line);}
+  .cc-search svg{width:15px; height:15px; color:var(--ink-faint); flex-shrink:0;}
+  .cc-search input{flex:1; min-width:0; border:0; outline:0; background:transparent; font-family:'Inter',sans-serif; font-size:14px; color:var(--ink);}
+  .cc-list{list-style:none; max-height:232px; overflow-y:auto; margin:0; padding:4px;}
+  .cc-list button{display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px; border:0; background:transparent; text-align:left; padding:10px 11px; border-radius:9px; cursor:pointer; font-family:'Inter',sans-serif; font-size:13.5px; color:var(--ink);}
+  .cc-list button:hover, .cc-list button:focus-visible{background:var(--purple-mist); outline:none;}
+  .cc-list button.sel{font-weight:700; color:var(--purple-deep);}
+  .cc-list button span:last-child{color:var(--ink-soft); font-variant-numeric:tabular-nums; flex-shrink:0;}
+  .cc-empty{padding:14px; font-size:13px; color:var(--ink-soft); text-align:center;}
   .btn{width:100%; border:none; cursor:pointer; background:var(--btn); color:#fff; font-family:'Inter'; font-weight:600; font-size:15.5px; padding:16px; border-radius:14px; box-shadow:0 10px 26px rgba(123,92,250,0.32); transition:background .2s, transform .15s;}
   .btn:hover{background:var(--btn-hover);}
   .btn:active{transform:scale(0.985);}
@@ -278,6 +301,11 @@
   .swipe-dots button{width:7px; height:7px; padding:0; border:0; border-radius:50%; background:var(--line); cursor:pointer; transition:width .25s ease, background .25s ease; position:relative;}
   .swipe-dots button::after{content:""; position:absolute; inset:-10px;}
   .swipe-dots button.on{width:22px; border-radius:6px; background:var(--purple);}
+  @media(min-width:980px){
+    .grid3.swipe{display:grid; grid-template-columns:repeat(3,1fr); overflow:visible; scroll-snap-type:none; padding:4px 0 14px;}
+    .grid3.swipe .tile{flex:none;}
+    .swipe-dots{display:none;}
+  }
   @media(max-width:860px){
     .grid3.swipe{margin-left:-20px; margin-right:-20px; padding:4px 20px 14px; scroll-padding:0 20px;}
     .grid3.swipe .tile{flex-basis:84%; max-width:340px;}
@@ -287,6 +315,195 @@
   .float-cta:hover{background:var(--btn-hover);}
   .float-cta svg{width:16px; height:16px;}
   @media(prefers-reduced-motion:reduce){ .float-cta{transition:none;} }
+  .mapsim{padding:2px 0 0;}
+  .msim-prog{display:flex; gap:5px; margin:0 auto 12px; width:242px;}
+  .msim-prog i{flex:1; height:3px; border-radius:3px; background:rgba(255,255,255,.14); position:relative; overflow:hidden;}
+  .msim-prog i::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,#8B6FFF,#C9B8FF); transform-origin:left; transform:scaleX(0);}
+  .msim-phone{position:relative; width:242px; height:342px; margin:0 auto; padding:6px; border-radius:34px; background:linear-gradient(145deg,#2A2540,#0C0A14); box-shadow:0 22px 50px rgba(0,0,0,.5), inset 0 0 0 1.5px rgba(255,255,255,.12), inset 0 0 0 5px #0A0812;}
+  .msim-screen{position:relative; width:230px; height:330px; border-radius:28px; overflow:hidden; background:#F2F0EA; color:#1B1B22; font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased;}
+  .msim-status{position:absolute; z-index:6; left:0; right:0; top:0; height:22px; display:flex; align-items:center; justify-content:space-between; padding:0 18px; font-size:9.5px; font-weight:700; color:#1B1B22;}
+  .msim-isl{position:absolute; left:50%; top:6px; width:56px; height:15px; margin-left:-28px; border-radius:10px; background:#0A0812;}
+  .msim-bat{width:17px; height:8px; border-radius:2.5px; border:1.2px solid #1B1B22; padding:1px; display:block;}
+  .msim-bat i{display:block; height:100%; width:80%; background:#1B1B22; border-radius:1px;}
+  .sc{position:absolute; inset:0; opacity:0; background:#F7F6F3;}
+  .sc.s1{opacity:1; background:#F2F0EA;}
+  .msim-map{position:absolute; inset:0; width:100%; height:100%;}
+  .msim-pin .pulse{fill:rgba(232,69,60,.18); transform-box:fill-box; transform-origin:center;}
+  .msim-search{position:absolute; left:10px; right:10px; top:30px; height:36px; border-radius:18px; background:#fff; box-shadow:0 3px 12px rgba(30,30,60,.18); display:flex; align-items:center; gap:8px; padding:0 6px 0 12px; font-size:11.5px; color:#6B6B78;}
+  .msim-search svg{width:14px; height:14px; color:#5E5E6C; flex-shrink:0;}
+  .msim-search span:not(.msim-av){flex:1;}
+  .msim-av{width:25px; height:25px; border-radius:50%; background:linear-gradient(135deg,#7B5CFA,#B39DFF); color:#fff; font-weight:700; font-size:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .msim-av.big{width:34px; height:34px; font-size:14px;}
+  .msim-chips{position:absolute; left:10px; top:74px; display:flex; gap:6px;}
+  .msim-chips span{background:#fff; border-radius:14px; padding:5px 10px; font-size:10px; font-weight:600; color:#3A3A48; box-shadow:0 2px 7px rgba(30,30,60,.14);}
+  .msim-tabs{position:absolute; left:0; right:0; bottom:0; height:46px; background:#fff; border-top:1px solid #E6E4EC; display:flex; justify-content:space-around; align-items:center;}
+  .msim-tabs span{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:8.5px; font-weight:600; color:#7A7A88;}
+  .msim-tabs span.on{color:#7B5CFA;}
+  .msim-tabs svg{width:15px; height:15px;}
+  .msim-sheet{position:absolute; left:0; right:0; bottom:0; top:96px; background:#fff; border-radius:20px 20px 0 0; box-shadow:0 -8px 30px rgba(20,20,50,.25); padding:6px 14px 0; transform:translateY(100%);}
+  .msim-grab{width:34px; height:4px; border-radius:3px; background:#D5D3DD; margin:0 auto 10px;}
+  .sh-head{display:flex; align-items:center; gap:10px; padding:2px 0 10px; border-bottom:1px solid #EEECF3; margin-bottom:4px;}
+  .sr{display:flex; align-items:center; gap:11px; height:40px; padding:0 8px; margin:0 -8px; border-radius:10px;}
+  .sri{width:26px; height:26px; border-radius:50%; background:#F0EEF7; color:#5E4BC8; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .sri svg{width:13px; height:13px;}
+  .sri.g{background:#E3F3E5; color:#2E8B4A;} .sri.r{background:#FDE8E6; color:#D6392E;} .sri.b{background:#E3EEFC; color:#2F6FD0;} .sri.p{background:#EDE8FD; color:#6B4BE0;}
+  .srt{display:flex; flex-direction:column; min-width:0; flex:1;}
+  .srt b{font-size:11.5px; font-weight:600; color:#1B1B22; line-height:1.25;}
+  .srt small{font-size:9.5px; color:#7A7A88; line-height:1.3;}
+  .sr.big{height:50px; background:#fff; border-bottom:1px solid #F0EEF4; border-radius:0; margin:0; padding:0 14px;}
+  .sr.sp{height:54px;}
+  .msim-top{position:absolute; left:0; right:0; top:22px; height:40px; background:#fff; display:flex; align-items:center; gap:10px; padding:0 14px; box-shadow:0 1px 0 #ECEAF2; z-index:2;}
+  .msim-top svg{width:16px; height:16px; color:#3A3A48;}
+  .msim-top b{font-size:13px; font-weight:700;}
+  .msim-list{position:absolute; left:0; right:0; top:62px; bottom:0; overflow:hidden;}
+  .lk-orb{width:54px; height:54px; border-radius:50%; margin:0 auto 10px; background:linear-gradient(145deg,#8B6FFF,#5A3FE0); display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:0 10px 26px rgba(90,63,224,.45), 0 0 0 8px rgba(123,92,250,.12);}
+  .lk-orb svg{width:23px; height:23px;}
+  .sc.s3{background:linear-gradient(180deg,#F6F2FF,#ECE6FF); padding:44px 16px 0; text-align:center;}
+  .lk-title{display:block; font-size:13.5px; font-weight:700; color:#1B1B22; margin-bottom:3px;}
+  .lk-sub{display:block; font-size:10.5px; color:#6B6880; margin-bottom:12px;}
+  .lk-row{display:flex; align-items:center; gap:10px; background:#fff; border-radius:14px; padding:10px 12px; margin-bottom:8px; box-shadow:0 4px 14px rgba(60,40,140,.1); text-align:left;}
+  .lk-n{width:26px; height:26px; border-radius:50%; background:#EDE8FD; color:#5E4BC8; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .lk-bars{flex:1; display:flex; flex-direction:column; gap:6px;}
+  .lk-bars i{display:block; height:7px; border-radius:4px; background:#E4E0F0;}
+  .lk-bars i:last-child{width:58%;}
+  .lk-row > svg{width:15px; height:15px; color:#7B5CFA; flex-shrink:0;}
+  .lk-tag{display:inline-flex; align-items:center; gap:6px; margin-top:4px; font-size:10.5px; font-weight:700; color:#5A3FE0; background:#fff; border:1px solid #DCD3FF; border-radius:999px; padding:7px 13px;}
+  .lk-tag svg{width:11px; height:11px;}
+  .msim-prog i.lk::after{display:none;}
+  .msim-prog i.lk{background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 4px,transparent 4px 7px);}
+  .msim-cap .ck b svg{width:12px; height:12px;}
+  .msim-cur{position:absolute; z-index:9; left:0; top:0; width:22px; height:22px; opacity:0; filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)); pointer-events:none;}
+  .msim-cur svg{width:22px; height:22px; display:block;}
+  .msim-cur .rip{position:absolute; left:-9px; top:-9px; width:28px; height:28px; border-radius:50%; background:rgba(123,92,250,.4); opacity:0;}
+  .msim-cap{position:relative; height:52px; margin:14px 4px 2px;}
+  .msim-cap .ck{position:absolute; left:0; right:0; top:0; display:flex; gap:10px; align-items:center; justify-content:center; text-align:left; font-size:13px; line-height:1.4; color:#ECE9F7; font-weight:500; opacity:0;}
+  .msim-cap .ck b{flex-shrink:0; width:24px; height:24px; border-radius:50%; background:rgba(139,111,255,.28); color:#D9CEFF; font-size:12px; display:flex; align-items:center; justify-content:center;}
+  .msim-cap .c1{opacity:1;}
+  .mapsim:not(.play) *{animation-play-state:paused !important;}
+  @media(prefers-reduced-motion:no-preference){
+  @keyframes curL{0%{opacity:0;transform:translate(120px,262px)}2%{opacity:1;transform:translate(120px,262px)}6.5%{opacity:1;transform:translate(22px,44px)}8.6%{opacity:1;transform:translate(22px,44px)}15%{opacity:1;transform:translate(112px,176px)}18.8%{opacity:1;transform:translate(112px,176px)}24%{opacity:1;transform:translate(112px,176px)}28%{opacity:1;transform:translate(190px,150px)}44.5%{opacity:1;transform:translate(150px,268px)}47.8%{opacity:1;transform:translate(150px,268px)}49.6%{opacity:0;transform:translate(150px,268px)}99%{opacity:0;transform:translate(150px,268px)}100%{opacity:0;transform:translate(120px,262px)}}
+  @keyframes ripL{0%{opacity:0;transform:scale(.3)}7.7%{opacity:0;transform:scale(.3)}8%{opacity:.9;transform:scale(.6)}9.4%{opacity:0;transform:scale(1.7)}17.7%{opacity:0;transform:scale(.3)}18%{opacity:.9;transform:scale(.6)}19.4%{opacity:0;transform:scale(1.7)}46.9%{opacity:0;transform:scale(.3)}47.2%{opacity:.9;transform:scale(.6)}48.6%{opacity:0;transform:scale(1.7)}100%{opacity:0;transform:scale(.3)}}
+  @keyframes avL{0%{box-shadow:0 0 0 0 rgba(45,107,194,0)}7.8%{box-shadow:0 0 0 0 rgba(45,107,194,0)}8.6%{box-shadow:0 0 0 4px rgba(45,107,194,.35)}11%{box-shadow:0 0 0 0 rgba(45,107,194,0)}100%{box-shadow:0 0 0 0 rgba(45,107,194,0)}}
+  @keyframes pw1{0%{width:0}27%{width:0}30%{width:100%}99.4%{width:100%}100%{width:0}}
+  @keyframes pw2{0%{width:0}31%{width:0}36%{width:100%}99.4%{width:100%}100%{width:0}}
+  @keyframes pw3{0%{width:0}40%{width:0}44%{width:100%}99.4%{width:100%}100%{width:0}}
+  @keyframes strb{0%{width:0}32%{width:0}36%{width:100%}99.4%{width:100%}100%{width:0}}
+  @keyframes stre{0%{opacity:0}35%{opacity:0}37%{opacity:1}99.4%{opacity:1}100%{opacity:0}}
+  @keyframes btnp{0%{transform:none}46.8%{transform:none}47.4%{transform:scale(.96)}48.2%{transform:none}100%{transform:none}}
+  @keyframes curA{0%{opacity:0;transform:translate(120px,262px)}2%{opacity:1;transform:translate(120px,262px)}6.5%{opacity:1;transform:translate(173px,194px)}8.6%{opacity:1;transform:translate(173px,194px)}15%{opacity:1;transform:translate(110px,284px)}18.8%{opacity:1;transform:translate(110px,284px)}24%{opacity:1;transform:translate(110px,284px)}28%{opacity:1;transform:translate(130px,220px)}38%{opacity:1;transform:translate(150px,262px)}46%{opacity:1;transform:translate(150px,262px)}49%{opacity:0;transform:translate(150px,262px)}99%{opacity:0;transform:translate(150px,262px)}100%{opacity:0;transform:translate(120px,262px)}}
+  @keyframes ripA{0%{opacity:0;transform:scale(.3)}7.7%{opacity:0;transform:scale(.3)}8%{opacity:.9;transform:scale(.6)}9.4%{opacity:0;transform:scale(1.7)}17.7%{opacity:0;transform:scale(.3)}18%{opacity:.9;transform:scale(.6)}19.4%{opacity:0;transform:scale(1.7)}39.7%{opacity:0;transform:scale(.3)}40%{opacity:.9;transform:scale(.6)}41.4%{opacity:0;transform:scale(1.7)}100%{opacity:0;transform:scale(.3)}}
+  @keyframes hlf{0%{background:transparent}7.8%{background:transparent}8.6%{background:#EDE8FD}12%{background:#EDE8FD}13%{background:transparent}100%{background:transparent}}
+  @keyframes hl2{0%{background:#fff}39.8%{background:#fff}40.6%{background:#EDE8FD}49.4%{background:#EDE8FD}50%{background:#fff}100%{background:#fff}}
+  @keyframes sc1{0%{opacity:1}24.4%{opacity:1}25%{opacity:0}99.4%{opacity:0}100%{opacity:1}}
+  @keyframes sc2{0%{opacity:0}24.4%{opacity:0}25%{opacity:1}49.4%{opacity:1}50%{opacity:0}100%{opacity:0}}
+  @keyframes sc3{0%{opacity:0}49.4%{opacity:0}50%{opacity:1}99.4%{opacity:1}100%{opacity:0}}
+  @keyframes pg1{0%{transform:scaleX(0)}0%{transform:scaleX(0)}25%{transform:scaleX(1)}99.9%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+  @keyframes pg2{0%{transform:scaleX(0)}25%{transform:scaleX(0)}50%{transform:scaleX(1)}99.9%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+  @keyframes ck1{0%{opacity:1;transform:none}23.8%{opacity:1;transform:none}25%{opacity:0;transform:translateY(-6px)}99%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+  @keyframes ck2{0%{opacity:0;transform:translateY(6px)}24.8%{opacity:0;transform:translateY(6px)}26.2%{opacity:1;transform:none}48.8%{opacity:1;transform:none}50%{opacity:0;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-6px)}}
+  @keyframes ck3{0%{opacity:0;transform:translateY(6px)}49.8%{opacity:0;transform:translateY(6px)}51.4%{opacity:1;transform:none}98.6%{opacity:1;transform:none}99.6%{opacity:0;transform:translateY(-6px)}100%{opacity:0;transform:translateY(6px)}}
+  @keyframes sheet{0%{transform:translateY(100%)}8.4%{transform:translateY(100%)}11%{transform:translateY(0)}25%{transform:translateY(0)}26%{transform:translateY(100%)}100%{transform:translateY(100%)}}
+  @keyframes hl{0%{background:transparent}17.8%{background:transparent}18.6%{background:#EDE8FD}25%{background:#EDE8FD}26%{background:transparent}100%{background:transparent}}
+  @keyframes scroll{0%{transform:none}30%{transform:none}40%{transform:translateY(-74px)}48%{transform:translateY(-74px)}100%{transform:none}}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+  @keyframes cur{0%{opacity:0;transform:translate(120px,262px)}2%{opacity:1;transform:translate(120px,262px)}6.5%{opacity:1;transform:translate(198px,46px)}8.6%{opacity:1;transform:translate(198px,46px)}15%{opacity:1;transform:translate(112px,172px)}18.8%{opacity:1;transform:translate(112px,172px)}24%{opacity:1;transform:translate(112px,172px)}27%{opacity:1;transform:translate(160px,236px)}31%{opacity:1;transform:translate(160px,236px)}39%{opacity:1;transform:translate(160px,160px)}46%{opacity:1;transform:translate(160px,160px)}49%{opacity:0;transform:translate(160px,200px)}99%{opacity:0;transform:translate(160px,200px)}100%{opacity:0;transform:translate(120px,262px)}}
+  @keyframes rip{0%{opacity:0;transform:scale(.3)}7.7%{opacity:0;transform:scale(.3)}8%{opacity:.9;transform:scale(.6)}9.4%{opacity:0;transform:scale(1.7)}17.7%{opacity:0;transform:scale(.3)}18%{opacity:.9;transform:scale(.6)}19.4%{opacity:0;transform:scale(1.7)}100%{opacity:0;transform:scale(.3)}}
+  @keyframes avp{0%{box-shadow:0 0 0 0 rgba(123,92,250,0)}7.8%{box-shadow:0 0 0 0 rgba(123,92,250,0)}8.6%{box-shadow:0 0 0 4px rgba(123,92,250,.35)}11%{box-shadow:0 0 0 0 rgba(123,92,250,0)}100%{box-shadow:0 0 0 0 rgba(123,92,250,0)}}
+  @keyframes orb{0%{transform:scale(.6);opacity:0}50.4%{transform:scale(.6);opacity:0}52.4%{transform:scale(1.08);opacity:1}53.6%{transform:scale(1);opacity:1}99.4%{transform:scale(1);opacity:1}100%{transform:scale(.6);opacity:0}}
+  @keyframes lkt{0%{opacity:0;transform:translateY(8px)}53%{opacity:0;transform:translateY(8px)}55%{opacity:1;transform:none}99.4%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes lkr1{0%{opacity:0;transform:translateY(14px)}56%{opacity:0;transform:translateY(14px)}58.4%{opacity:1;transform:none}99.4%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes lkr2{0%{opacity:0;transform:translateY(14px)}61%{opacity:0;transform:translateY(14px)}63.4%{opacity:1;transform:none}99.4%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes lktag{0%{opacity:0;transform:translateY(8px)}66%{opacity:0;transform:translateY(8px)}68.4%{opacity:1;transform:none}99.4%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes lkshake{0%{transform:none}74%{transform:none}74.6%{transform:rotate(-8deg)}75.2%{transform:rotate(8deg)}75.8%{transform:rotate(-5deg)}76.4%{transform:rotate(5deg)}77%{transform:none}100%{transform:none}}
+    .mapsim.play .s1{animation:sc1 20s linear infinite;}
+    .mapsim.play .s2{animation:sc2 20s linear infinite;}
+    .mapsim.play .s3{animation:sc3 20s linear infinite;}
+    .mapsim.play .msim-prog i:nth-child(1)::after{animation:pg1 20s linear infinite;}
+    .mapsim.play .msim-prog i:nth-child(2)::after{animation:pg2 20s linear infinite;}
+    .mapsim.play .msim-cap .c1{animation:ck1 20s linear infinite;}
+    .mapsim.play .msim-cap .c2{animation:ck2 20s linear infinite;}
+    .mapsim.play .msim-cap .c3{animation:ck3 20s linear infinite;}
+    .mapsim.play .msim-sheet{animation:sheet 20s linear infinite;}
+    .mapsim.play .sr-saved{animation:hl 20s linear infinite;}
+    .mapsim.play .msim-scroll{animation:scroll 20s linear infinite;}
+    .mapsim.play .msim-pin .pulse{animation:pulse 2s ease-out infinite;}
+    .mapsim.play .msim-cur{animation:cur 20s linear infinite;}
+    .mapsim.play .msim-cur .rip{animation:rip 20s linear infinite;}
+    .mapsim.play #msimAv{animation:avp 20s linear infinite;}
+    .mapsim.play .lk-orb{animation:orb 20s linear infinite;}
+    .mapsim.play .lk-title, .mapsim.play .lk-sub{animation:lkt 20s linear infinite;}
+    .mapsim.play .lk-row.r1{animation:lkr1 20s linear infinite;}
+    .mapsim.play .lk-row.r2{animation:lkr2 20s linear infinite;}
+    .mapsim.play .lk-tag{animation:lktag 20s linear infinite;}
+    .mapsim.play .lk-orb svg{animation:lkshake 20s linear infinite;}
+
+    .lisim.play .msim-cur, .acsim.play .msim-cur{}
+    .lisim.play .msim-cur{animation:curL 20s linear infinite;}
+    .lisim.play .msim-cur .rip{animation:ripL 20s linear infinite;}
+    .lisim.play #liAv{animation:avL 20s linear infinite;}
+    .lisim.play .pdots.pw1{animation:pw1 20s steps(10,end) infinite;}
+    .lisim.play .pdots.pw2{animation:pw2 20s steps(10,end) infinite;}
+    .lisim.play .pdots.pw3{animation:pw3 20s steps(10,end) infinite;}
+    .lisim.play .pw-str .bar i{animation:strb 20s linear infinite; width:0;}
+    .lisim.play .pw-str em{animation:stre 20s linear infinite;}
+    .lisim.play .pw-btn{animation:btnp 20s linear infinite;}
+    .acsim.play .msim-cur{animation:curA 20s linear infinite;}
+    .acsim.play .msim-cur .rip{animation:ripA 20s linear infinite;}
+    .acsim.play .web-fg .sr-saved{animation:hlf 20s linear infinite;}
+    .acsim.play .sr.big.hl2{animation:hl2 20s linear infinite;}
+    .lisim.play .msim-sheet, .acsim.play .msim-sheet{animation:sheet 20s linear infinite;}
+    .lisim.play .sr-saved{animation:hl 20s linear infinite;}
+  }
+  @media(max-width:360px){ .msim-cap .ck{font-size:12px;} }
+
+  .li-feed{background:#F3F2EF;}
+  .li-top{left:10px; right:10px; top:30px; gap:8px; padding:0 12px 0 6px;}
+  .li-top .msim-av{background:linear-gradient(135deg,#2D6BC2,#7FB0F0);}
+  .li-post{position:absolute; left:10px; right:10px; top:76px; background:#fff; border-radius:10px; padding:9px 10px; box-shadow:0 1px 4px rgba(30,30,60,.1);}
+  .li-post.p2{top:206px;}
+  .li-ph{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+  .li-pa{width:24px; height:24px; border-radius:50%; background:#D8DDE6; flex-shrink:0;}
+  .li-pl{flex:1; display:flex; flex-direction:column; gap:4px;}
+  .li-pl i,.li-tx i{display:block; height:6px; border-radius:3px; background:#E3E6EC;}
+  .li-pl i:last-child{width:50%;}
+  .li-tx{display:flex; flex-direction:column; gap:5px; margin-bottom:8px;}
+  .li-tx i:last-child{width:70%;}
+  .li-img{height:44px; border-radius:6px; background:linear-gradient(135deg,#DCE6F5,#C9D8EE);}
+  .pw-form{position:absolute; left:14px; right:14px; top:72px;}
+  .pw-lab{font-size:9.5px; font-weight:600; color:#6B6B78; margin:0 0 4px;}
+  .pw-box{height:30px; border:1.5px solid #D4D2DC; border-radius:8px; background:#fff; margin-bottom:9px; display:flex; align-items:center; padding:0 10px; overflow:hidden;}
+  .pdots{display:block; overflow:hidden; white-space:nowrap; font-size:11px; letter-spacing:2px; color:#1B1B22; line-height:1;}
+  .pw-str{display:flex; align-items:center; gap:8px; margin:-3px 0 9px;}
+  .pw-str .bar{flex:1; height:4px; border-radius:3px; background:#E4E1EC; overflow:hidden;}
+  .pw-str .bar i{display:block; height:100%; width:100%; background:#2E8B4A; border-radius:3px;}
+  .pw-str em{font-style:normal; font-size:9.5px; font-weight:700; color:#2E8B4A;}
+  .pw-btn{margin-top:12px; height:34px; border-radius:17px; background:#7B5CFA; color:#fff; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .sc.s1.ac-web{background:#fff;}
+  .li-feed.s1,.sc.s1.li-feed{background:#F3F2EF;}
+  .lisim .sc.s2{background:#fff;}
+  .web-bar{position:absolute; left:0; right:0; top:22px; height:36px; background:#F4F3F8; display:flex; align-items:center; justify-content:center; border-bottom:1px solid #E6E4EC;}
+  .web-pill{display:flex; align-items:center; gap:5px; background:#fff; border-radius:12px; padding:5px 12px; font-size:10px; color:#4A4A58; box-shadow:0 1px 3px rgba(30,30,60,.1);}
+  .web-pill svg{width:10px; height:10px; color:#2E8B4A;}
+  .web-body{position:absolute; left:18px; right:18px; top:72px;}
+  .web-h{display:block; font-size:17px; font-weight:700; color:#1B1B22;}
+  .web-s{display:block; font-size:10.5px; color:#7A7A88; margin:2px 0 12px;}
+  .web-f{height:32px; border:1.5px solid #D4D2DC; border-radius:8px; margin-bottom:8px; padding:0 10px; font-size:10.5px; color:#3A3A48; display:flex; align-items:center; gap:8px;}
+  .web-f small{font-size:9px; color:#8A8A98; width:40px;}
+  .web-f:nth-of-type(2)::after{content:"\2022\2022\2022\2022\2022\2022\2022\2022"; letter-spacing:2px; font-size:10px;}
+  .web-fg{text-align:right; margin:0 0 12px; height:20px;}
+  .web-fg span{display:inline-block; font-size:10.5px; font-weight:600; color:#5E4BC8; padding:3px 7px; border-radius:7px;}
+  .web-btn{height:34px; border-radius:8px; background:#B9B4CF; color:#fff; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .msim-sheet.short{top:170px; text-align:center; box-shadow:0 -2px 10px rgba(20,20,50,.16);}
+  .mail-ic{width:34px; height:34px; border-radius:50%; margin:0 auto 8px; background:#EDE8FD; color:#5E4BC8; display:flex; align-items:center; justify-content:center;}
+  .mail-ic svg{width:16px; height:16px;}
+  .mail-t{display:block; font-size:12.5px; font-weight:700; color:#1B1B22;}
+  .mail-s{display:block; font-size:10px; color:#7A7A88; margin:2px 0 9px;}
+  .mail-b{height:30px; border-radius:15px; background:#7B5CFA; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .acc-hi{display:flex; align-items:center; gap:10px; padding:10px 14px; background:#F7F6FB; border-bottom:1px solid #F0EEF4;}
+  .sr.big.hl2{border-radius:0;}
+  .sr-saved{border-radius:10px;}
+  .web-fg .sr-saved{border-radius:7px; margin:0; padding:3px 7px;}
+  .lisim .msim-cap .c2, .acsim .msim-cap .c2{}
   .faq{max-width:720px; margin:28px auto 0;}
   details{border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-bottom:10px; padding:0 18px;}
   summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:600; font-size:14.5px; display:flex; justify-content:space-between; gap:14px; align-items:center;}
@@ -322,7 +539,7 @@
     <span class="top-right">
       <span class="top-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        Private scan &middot; Data deleted after your report
+        Private scan &middot; We don't store your data
       </span>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -341,7 +558,7 @@
       <p class="sub">Old accounts and leaked passwords stay public for years, and scammers search for them. Find out what's out there about you before they do. Your plain-English report arrives in about 5 minutes.</p>
       <div class="pills">
         <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Report in ~5 minutes</span>
-        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your email &amp; phone erased after delivery</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>We don't store your data</span>
         <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One-time, no subscription</span>
       </div>
     </div>
@@ -361,7 +578,14 @@
         </div>
         <div class="field">
           <label for="scanPhone">Your phone number</label>
-          <input type="tel" id="scanPhone" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210">
+          <div class="phone-combo" id="phoneCombo">
+            <button type="button" class="cc-btn" id="ccBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ccDd" aria-label="IN +91 country code"><span class="cc-iso" id="ccIso">IN</span><span class="cc-dial" id="ccDial">+91</span><svg class="cc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <input type="tel" id="scanPhone" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210">
+          </div>
+          <div class="cc-dd" id="ccDd" role="dialog" aria-label="Choose your country">
+            <div class="cc-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input type="text" id="ccSearch" placeholder="Search country or code" autocomplete="off" aria-label="Search country or code"></div>
+            <ul class="cc-list" id="ccList"></ul>
+          </div>
           <div class="err" id="phoneErr">Please enter a valid phone number.</div>
         </div>
         <label class="agree" id="agreeBox" for="agree"><input type="checkbox" id="agree"><span>I agree that Scan My Shadow may use the email and phone number I enter to run this scan and prepare my report, as explained in the <a href="https://legal.scanmyshadow.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I also accept the <a href="https://legal.scanmyshadow.com/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="https://legal.scanmyshadow.com/refund.html" target="_blank" rel="noopener">Refund Policy</a>.</span></label>
@@ -444,34 +668,84 @@
               <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Your personalised steps</span></div>
               <div class="vis-body">
                 <div class="vis-head"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="vis-lab" style="font-weight:600;color:#fff;font-size:14px">Google Maps</span><span class="vis-tag" style="margin-left:auto">Place found</span></div>
-                <div class="vis-row"><span class="vis-ic">1</span><span class="t" style="white-space:normal">Open Google Maps and go to your profile settings</span></div>
-                <div class="vis-row"><span class="vis-ic">2</span><span class="t" style="white-space:normal">Look through the places saved to your account</span></div>
-                <div class="vis-row"><span class="vis-ic">3</span><span class="t" style="white-space:normal">Delete location history you don't want kept</span></div>
-                <div class="vis-row"><span class="vis-ic">4</span><span class="t" style="white-space:normal">Check who you share your location with</span></div>
+<div class="mapsim" id="mapsim" role="img" aria-label="Animated example: open Google Maps and go to your profile settings, then look through your saved places. The remaining steps come with your own report">
+              <div class="msim-prog" aria-hidden="true"><i></i><i></i><i class="lk"></i><i class="lk"></i></div>
+              <div class="msim-phone" aria-hidden="true"><div class="msim-screen">
+                <div class="msim-status"><span>9:41</span><span class="msim-isl"></span><span class="msim-bat"><i></i></span></div>
+
+                <div class="sc s1">
+                  <svg class="msim-map" viewBox="0 0 230 330" preserveAspectRatio="xMidYMid slice">
+                    <rect width="230" height="330" fill="#F2F0EA"/>
+                    <path d="M-10 262C30 236 70 286 118 304S206 322 240 308V340H-10Z" fill="#BCDDF3"/>
+                    <path d="M-10 262C30 236 70 286 118 304S206 322 240 308" fill="none" stroke="#A9D0EA" stroke-width="2"/>
+                    <rect x="150" y="66" width="96" height="64" rx="16" fill="#CDE7C9"/>
+                    <rect x="-14" y="118" width="76" height="52" rx="14" fill="#CDE7C9"/>
+                    <rect x="78" y="186" width="44" height="30" rx="10" fill="#D9ECD5"/>
+                    <g fill="#E7E4DC"><rect x="68" y="102" width="24" height="26" rx="3"/><rect x="100" y="104" width="26" height="22" rx="3"/><rect x="142" y="140" width="22" height="30" rx="3"/><rect x="198" y="176" width="26" height="30" rx="3"/><rect x="14" y="184" width="26" height="30" rx="3"/><rect x="150" y="186" width="30" height="26" rx="3"/><rect x="68" y="236" width="30" height="20" rx="3"/><rect x="198" y="226" width="24" height="24" rx="3"/></g>
+                    <g fill="none" stroke-linecap="round"><path id="rd" d="M-10 98H240M-10 168H240M-10 228H240M62 70V300M136 70V280M192 70V280M-10 300L240 40"/>
+                      <use href="#rd" stroke="#DCDFE5" stroke-width="9"/><use href="#rd" stroke="#fff" stroke-width="6"/>
+                      <path d="M-10 300L240 40" stroke="#F1D071" stroke-width="10"/><path d="M-10 300L240 40" stroke="#FCEBB0" stroke-width="7"/></g>
+                    <g class="msim-pin"><circle cx="114" cy="176" r="18" class="pulse"/><path d="M114 192s-10-8.6-10-17a10 10 0 0 1 20 0c0 8.4-10 17-10 17z" fill="#E8453C"/><circle cx="114" cy="175" r="3.8" fill="#fff"/></g>
+                  </svg>
+                  <div class="msim-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search here</span><span class="msim-av" id="msimAv">S</span></div>
+                  <div class="msim-chips"><span>Restaurants</span><span>Petrol</span><span>Hotels</span></div>
+                  <div class="msim-tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Explore</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Go</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</span></div>
+                  <div class="msim-sheet"><div class="msim-grab"></div>
+                    <div class="sh-head"><span class="msim-av big">S</span><span class="srt"><b>S&bull;&bull;&bull;&bull; G&bull;&bull;&bull;&bull;</b><small>s&bull;&bull;&bull;&bull;&bull;@gmail.com</small></span></div>
+                    <div class="sr sr-saved"><span class="sri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class="srt"><b>Saved places</b></span></div>
+                    <div class="sr"><span class="sri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="srt"><b>Location history</b></span></div>
+                    <div class="sr"><span class="sri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7l6.6-4.4M8.7 13.3l6.6 4.4"/></svg></span><span class="srt"><b>Location sharing</b></span></div>
+                    <div class="sr"><span class="sri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="srt"><b>Settings</b></span></div>
+                  </div>
+                </div>
+
+                <div class="sc s2">
+                  <div class="msim-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><b>Saved places</b></div>
+                  <div class="msim-list"><div class="msim-scroll">
+                    <div class="sr big"><span class="sri g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="srt"><b>Home</b><small>Private</small></span></div>
+                    <div class="sr big"><span class="sri g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span><span class="srt"><b>Work</b><small>Private</small></span></div>
+                    <div class="sr big"><span class="sri r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class="srt"><b>Favourites</b><small>12 places</small></span></div>
+                    <div class="sr big"><span class="sri b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="srt"><b>Want to go</b><small>8 places</small></span></div>
+                    <div class="sr big"><span class="sri p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="srt"><b>Starred places</b><small>21 places</small></span></div>
+                    <div class="sr big"><span class="sri g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="srt"><b>Visited</b><small>64 places</small></span></div>
+                  </div></div>
+                </div>
+
+                <div class="sc s3">
+                  <div class="lk-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+                  <b class="lk-title">The rest of your plan</b>
+                  <span class="lk-sub">Steps 3 and 4 are made for your results</span>
+                  <div class="lk-row r1"><span class="lk-n">3</span><span class="lk-bars"><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+                  <div class="lk-row r2"><span class="lk-n">4</span><span class="lk-bars"><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+                  <span class="lk-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>In your report</span>
+                </div>
+
+                <div class="msim-cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2 4 7-3 1.5-4-7-5 4z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i class="rip"></i></div>
+              </div></div>
+              <div class="msim-cap" aria-hidden="true">
+                <p class="ck c1"><b>1</b>Open Google Maps and go to your profile settings</p>
+                <p class="ck c2"><b>2</b>Look through the places saved to your account</p>
+                <p class="ck c3"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b>Steps 3 and 4 come with your own report</p>
+              </div>
+            </div>
               </div>
             </div>
           </div>
           <div class="plan-slide">
-            <div class="vis" role="img" aria-label="Example steps for a company leak: open settings, change your password, turn on two-step verification, sign out of unknown devices">
+            <div class="vis" role="img" aria-label="Example steps for a company leak found in your report">
               <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Your personalised steps</span></div>
               <div class="vis-body">
                 <div class="vis-head"><span class="vis-ic">in</span><span class="vis-lab" style="font-weight:600;color:#fff;font-size:14px">LinkedIn</span><span class="vis-tag r" style="margin-left:auto">Found in a leak</span></div>
-                <div class="vis-row"><span class="vis-ic">1</span><span class="t" style="white-space:normal">Go to linkedin.com and open Settings</span></div>
-                <div class="vis-row"><span class="vis-ic">2</span><span class="t" style="white-space:normal">Change your password to one you have never used before</span></div>
-                <div class="vis-row"><span class="vis-ic">3</span><span class="t" style="white-space:normal">Turn on two-step verification</span></div>
-                <div class="vis-row"><span class="vis-ic">4</span><span class="t" style="white-space:normal">Sign out of devices you don't recognise</span></div>
+                <div class="mapsim lisim" id="lisim" role="img" aria-label="Animated example: go to linkedin.com and open Settings, then change your password to one you have never used before. The remaining steps come with your own report"><div class="msim-prog" aria-hidden="true"><i></i><i></i><i class="lk"></i><i class="lk"></i></div><div class="msim-phone" aria-hidden="true"><div class="msim-screen"><div class="msim-status"><span>9:41</span><span class="msim-isl"></span><span class="msim-bat"><i></i></span></div><div class="sc s1 li-feed"><div class="msim-search li-top"><span class="msim-av" id="liAv">S</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></div><div class="li-post"><div class="li-ph"><i class="li-pa"></i><span class="li-pl"><i></i><i></i></span></div><div class="li-tx"><i></i><i></i><i></i></div><div class="li-img"></div></div><div class="li-post p2"><div class="li-ph"><i class="li-pa"></i><span class="li-pl"><i></i><i></i></span></div><div class="li-tx"><i></i><i></i></div></div><div class="msim-tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/></svg>Network</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Post</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Jobs</span></div><div class="msim-sheet"><div class="msim-grab"></div><div class="sh-head"><span class="msim-av big">S</span><span class="srt"><b>S&bull;&bull;&bull;&bull; G&bull;&bull;&bull;&bull;</b><small>View profile</small></span></div><div class="sr sr-saved"><span class="sri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="srt"><b>Settings &amp; Privacy</b></span></div><div class="sr"><span class="sri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span class="srt"><b>Help</b></span></div><div class="sr"><span class="sri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="srt"><b>Sign out</b></span></div></div></div><div class="sc s2"><div class="msim-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><b>Change password</b></div><div class="pw-form"><div class="pw-lab">Current password</div><div class="pw-box"><span class="pdots pw1">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div><div class="pw-lab">New password</div><div class="pw-box"><span class="pdots pw2">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div><div class="pw-str"><span class="bar"><i></i></span><em>Strong</em></div><div class="pw-lab">Confirm new password</div><div class="pw-box"><span class="pdots pw3">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div><div class="pw-btn">Save password</div></div></div><div class="sc s3"><div class="lk-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><b class="lk-title">The rest of your plan</b><span class="lk-sub">Steps 3 and 4 are made for your results</span><div class="lk-row r1"><span class="lk-n">3</span><span class="lk-bars"><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="lk-row r2"><span class="lk-n">4</span><span class="lk-bars"><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><span class="lk-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>In your report</span></div><div class="msim-cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2 4 7-3 1.5-4-7-5 4z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i class="rip"></i></div></div></div><div class="msim-cap" aria-hidden="true"><p class="ck c1"><b>1</b>Go to linkedin.com and open Settings</p><p class="ck c2"><b>2</b>Choose a password you have never used before</p><p class="ck c3"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b>Steps 3 and 4 come with your own report</p></div></div>
               </div>
             </div>
           </div>
           <div class="plan-slide">
-            <div class="vis" role="img" aria-label="Example steps for a forgotten account: find the sign-in page, log in, delete the account, remove saved details">
+            <div class="vis" role="img" aria-label="Example steps for a forgotten account found in your report">
               <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Your personalised steps</span></div>
               <div class="vis-body">
                 <div class="vis-head"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span class="vis-lab" style="font-weight:600;color:#fff;font-size:14px">Old account</span><span class="vis-tag" style="margin-left:auto">Account found</span></div>
-                <div class="vis-row"><span class="vis-ic">1</span><span class="t" style="white-space:normal">Open the website and tap Forgot password to get back in</span></div>
-                <div class="vis-row"><span class="vis-ic">2</span><span class="t" style="white-space:normal">Log in and open Account settings</span></div>
-                <div class="vis-row"><span class="vis-ic">3</span><span class="t" style="white-space:normal">Delete the account, or remove your details</span></div>
-                <div class="vis-row"><span class="vis-ic">4</span><span class="t" style="white-space:normal">Remove any saved card or address first</span></div>
+                <div class="mapsim acsim" id="acsim" role="img" aria-label="Animated example: open the website and tap Forgot password to get back in, then log in and open Account settings. The remaining steps come with your own report"><div class="msim-prog" aria-hidden="true"><i></i><i></i><i class="lk"></i><i class="lk"></i></div><div class="msim-phone" aria-hidden="true"><div class="msim-screen"><div class="msim-status"><span>9:41</span><span class="msim-isl"></span><span class="msim-bat"><i></i></span></div><div class="sc s1 ac-web"><div class="web-bar"><span class="web-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>oldwebsite.com</span></div><div class="web-body"><b class="web-h">Welcome back</b><span class="web-s">Sign in to your account</span><div class="web-f"><small>Email</small>s&bull;&bull;&bull;&bull;&bull;@gmail.com</div><div class="web-f"><small>Password</small></div><div class="web-fg"><span class="sr-saved">Forgot password?</span></div><div class="web-btn">Sign in</div></div><div class="msim-sheet short"><div class="msim-grab"></div><div class="mail-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><b class="mail-t">Check your email</b><span class="mail-s">We sent a link to reset your password</span><div class="mail-b">Open email</div></div></div><div class="sc s2"><div class="msim-top"><b>Account settings</b></div><div class="msim-list"><div class="acc-hi"><span class="msim-av big">S</span><span class="srt"><b>Hi, S&bull;&bull;&bull;&bull;</b><small>s&bull;&bull;&bull;&bull;&bull;@gmail.com</small></span></div><div class="sr big"><span class="sri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span class="srt"><b>Profile details</b></span></div><div class="sr big"><span class="sri b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13h16V7l-2-5zM4 7h16M9 11a3 3 0 0 0 6 0"/></svg></span><span class="srt"><b>Order history</b></span></div><div class="sr big"><span class="sri g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg></span><span class="srt"><b>Notifications</b></span></div><div class="sr big hl2"><span class="sri p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="srt"><b>Privacy &amp; data</b></span></div></div></div><div class="sc s3"><div class="lk-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><b class="lk-title">The rest of your plan</b><span class="lk-sub">Steps 3 and 4 are made for your results</span><div class="lk-row r1"><span class="lk-n">3</span><span class="lk-bars"><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="lk-row r2"><span class="lk-n">4</span><span class="lk-bars"><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><span class="lk-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>In your report</span></div><div class="msim-cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2 4 7-3 1.5-4-7-5 4z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i class="rip"></i></div></div></div><div class="msim-cap" aria-hidden="true"><p class="ck c1"><b>1</b>Open the website and tap Forgot password</p><p class="ck c2"><b>2</b>Log in and open Account settings</p><p class="ck c3"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b>Steps 3 and 4 come with your own report</p></div></div>
               </div>
             </div>
           </div>
@@ -531,7 +805,7 @@
     <h2 class="title">Quick answers</h2>
     <div class="faq">
       <details><summary>Is it legal to check my own phone number and email?</summary><p>Yes. Every scan is consent-first and built for checking your own information, or for someone who has asked for your help.</p></details>
-      <details><summary>What happens to my phone number and email?</summary><p>They are used only to run your scan and build your report, then deleted from our systems after your report is delivered.</p></details>
+      <details><summary>What happens to my phone number and email?</summary><p>They are used only to run your scan and build your report. We don't store your data.</p></details>
       <details><summary>How long does it take?</summary><p>Reports usually arrive in about 5 minutes, straight to your inbox.</p></details>
       <details><summary>What if something goes wrong?</summary><p>If a system error stops your report, you get a free re-scan or a full refund. See the <a href="https://legal.scanmyshadow.com/refund.html" target="_blank" rel="noopener">Refund Policy</a>.</p></details>
     </div>
@@ -541,7 +815,7 @@
 <section class="block tint final">
   <div class="wrap">
     <h2 class="title">Find out what's already out there</h2>
-    <p class="lead">One-time <span class="price-tag">$9.99</span>. Private, fast, and deleted after delivery.</p>
+    <p class="lead">One-time <span class="price-tag">$9.99</span>. Private, fast, and we don't store your data.</p>
     <button type="button" class="btn" id="bottomBtn">Check my phone + email</button>
   </div>
 </section>
@@ -707,7 +981,68 @@
   }
 
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function validPhone(v){ var d = v.replace(/[^\d]/g,''); return d.length >= 7 && d.length <= 15; }
+
+  // phone: country select + validation (same dial-code logic as the post-payment forms). Nothing typed here is stored or sent.
+  var COUNTRIES = [["US","United States","+1"],["CA","Canada","+1"],["GB","United Kingdom","+44"],["AU","Australia","+61"],["NZ","New Zealand","+64"],["IE","Ireland","+353"],["DE","Germany","+49"],["FR","France","+33"],["IT","Italy","+39"],["ES","Spain","+34"],["PT","Portugal","+351"],["NL","Netherlands","+31"],["BE","Belgium","+32"],["CH","Switzerland","+41"],["AT","Austria","+43"],["SE","Sweden","+46"],["NO","Norway","+47"],["DK","Denmark","+45"],["FI","Finland","+358"],["PL","Poland","+48"],["CZ","Czechia","+420"],["GR","Greece","+30"],["RO","Romania","+40"],["HU","Hungary","+36"],["IN","India","+91"],["SG","Singapore","+65"],["MY","Malaysia","+60"],["PH","Philippines","+63"],["ID","Indonesia","+62"],["TH","Thailand","+66"],["VN","Vietnam","+84"],["JP","Japan","+81"],["KR","South Korea","+82"],["CN","China","+86"],["HK","Hong Kong","+852"],["TW","Taiwan","+886"],["AE","United Arab Emirates","+971"],["SA","Saudi Arabia","+966"],["QA","Qatar","+974"],["KW","Kuwait","+965"],["BH","Bahrain","+973"],["OM","Oman","+968"],["IL","Israel","+972"],["TR","Turkey","+90"],["ZA","South Africa","+27"],["NG","Nigeria","+234"],["KE","Kenya","+254"],["EG","Egypt","+20"],["BR","Brazil","+55"],["MX","Mexico","+52"],["AR","Argentina","+54"],["CL","Chile","+56"],["CO","Colombia","+57"],["PE","Peru","+51"],["RU","Russia","+7"],["UA","Ukraine","+380"],["PK","Pakistan","+92"],["BD","Bangladesh","+880"],["LK","Sri Lanka","+94"],["NP","Nepal","+977"],["IQ","Iraq","+964"],["DZ","Algeria","+213"],["KZ","Kazakhstan","+7"],["MA","Morocco","+212"],["EC","Ecuador","+593"],["AO","Angola","+244"],["ET","Ethiopia","+251"],["DO","Dominican Republic","+1"],["GT","Guatemala","+502"],["BG","Bulgaria","+359"],["LU","Luxembourg","+352"],["UY","Uruguay","+598"],["SK","Slovakia","+421"],["PA","Panama","+507"],["CR","Costa Rica","+506"],["MM","Myanmar","+95"],["BY","Belarus","+375"],["TN","Tunisia","+216"],["UZ","Uzbekistan","+998"],["RS","Serbia","+381"],["CI","Côte d'Ivoire","+225"],["GH","Ghana","+233"],["BO","Bolivia","+591"],["AZ","Azerbaijan","+994"],["CM","Cameroon","+237"],["IS","Iceland","+354"],["LT","Lithuania","+370"],["LV","Latvia","+371"],["EE","Estonia","+372"],["CY","Cyprus","+357"],["UG","Uganda","+256"],["JO","Jordan","+962"],["PY","Paraguay","+595"],["TZ","Tanzania","+255"],["VE","Venezuela","+58"],["BA","Bosnia and Herzegovina","+387"],["SI","Slovenia","+386"],["HR","Croatia","+385"],["GE","Georgia","+995"],["AM","Armenia","+374"]];
+  var ZERO_STRIP = ["61", "44", "64", "353", "49", "33", "27", "971"];
+  var PH = {IN:'98765 43210', US:'(555) 123-4567', CA:'(555) 123-4567', GB:'7400 123456', AU:'412 345 678', NZ:'21 123 4567', IE:'85 123 4567', SG:'8123 4567', AE:'50 123 4567', DE:'1512 3456789', FR:'6 12 34 56 78'};
+  var TZC = {'Europe/London':'GB','America/Toronto':'CA','America/Vancouver':'CA','America/Edmonton':'CA','America/Winnipeg':'CA','America/Halifax':'CA','Pacific/Auckland':'NZ','Europe/Dublin':'IE','Asia/Singapore':'SG','Asia/Dubai':'AE','Europe/Berlin':'DE','Europe/Paris':'FR'};
+  function byIso(c){ for(var i=0;i<COUNTRIES.length;i++){ if(COUNTRIES[i][0]===c) return COUNTRIES[i]; } return COUNTRIES[0]; }
+  function defaultIso(){
+    if(cur() === 'INR') return 'IN';
+    try{ var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if(TZC[tz]) return TZC[tz]; if(tz.indexOf('Australia/') === 0) return 'AU'; }catch(e){}
+    return 'US';
+  }
+  var sel = byIso(defaultIso());
+  var phoneEl0 = document.getElementById('scanPhone'), ccBtn = document.getElementById('ccBtn'), ccDd = document.getElementById('ccDd'), ccList = document.getElementById('ccList'), ccSearch = document.getElementById('ccSearch');
+  function setCountry(c, keepFocus){
+    sel = c;
+    document.getElementById('ccIso').textContent = c[0];
+    document.getElementById('ccDial').textContent = c[2];
+    ccBtn.setAttribute('aria-label', c[0] + ' ' + c[2] + ' country code, ' + c[1]);
+    phoneEl0.placeholder = PH[c[0]] || 'Phone number';
+    document.getElementById('phoneErr').classList.remove('show');
+    document.getElementById('phoneCombo').classList.remove('bad');
+    if(keepFocus) phoneEl0.focus();
+  }
+  function renderList(q){
+    q = (q || '').trim().toLowerCase();
+    var rows = COUNTRIES.filter(function(c){ return !q || c[1].toLowerCase().indexOf(q) > -1 || c[2].indexOf(q) > -1 || c[0].toLowerCase() === q; });
+    ccList.innerHTML = '';
+    if(!rows.length){ ccList.innerHTML = '<li class="cc-empty">No matching country</li>'; return; }
+    rows.forEach(function(c){
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; if(c[0] === sel[0]) b.className = 'sel';
+      b.innerHTML = '<span></span><span></span>'; b.children[0].textContent = c[1]; b.children[1].textContent = c[2];
+      b.addEventListener('click', function(){ setCountry(c, true); closeDd(); });
+      li.appendChild(b); ccList.appendChild(li);
+    });
+  }
+  function openDd(){ renderList(''); ccSearch.value = ''; ccDd.classList.add('open'); ccBtn.setAttribute('aria-expanded','true'); setTimeout(function(){ ccSearch.focus({preventScroll:true}); }, 30); }
+  function closeDd(){ ccDd.classList.remove('open'); ccBtn.setAttribute('aria-expanded','false'); }
+  ccBtn.addEventListener('click', function(){ ccDd.classList.contains('open') ? closeDd() : openDd(); });
+  ccSearch.addEventListener('input', function(){ renderList(ccSearch.value); });
+  ccSearch.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); var f = ccList.querySelector('button'); if(f) f.click(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && ccDd.classList.contains('open')){ closeDd(); ccBtn.focus(); } });
+  document.addEventListener('click', function(e){ if(ccDd.classList.contains('open') && !ccDd.contains(e.target) && !ccBtn.contains(e.target)) closeDd(); });
+  phoneEl0.addEventListener('input', function(){ this.value = this.value.replace(/[^\d\s()\-]/g,''); });
+  setCountry(sel, false);
+  // geo-price.js may switch to INR a moment after load: follow it unless the visitor already picked a country
+  var picked = false; ccList.addEventListener('click', function(){ picked = true; });
+  setTimeout(function(){ if(!picked && cur() === 'INR' && sel[0] !== 'IN') setCountry(byIso('IN'), false); }, 1500);
+
+  function phoneDigits(v){
+    var d = v.replace(/\D/g,''), dial = sel[2].replace('+','');
+    if(v.trim().charAt(0) === '+' && d.indexOf(dial) === 0) d = d.slice(dial.length);
+    if(d.charAt(0) === '0' && (sel[0] === 'IN' || ZERO_STRIP.indexOf(dial) > -1)) d = d.slice(1);
+    return d;
+  }
+  function validPhone(v){
+    var d = phoneDigits(v);
+    if(sel[0] === 'IN') return /^[6-9]\d{9}$/.test(d);
+    return d.length >= 6 && d.length <= 13;
+  }
+
 
   document.getElementById('scanForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -717,7 +1052,7 @@
     var email = emailEl.value.trim(), phone = phoneEl.value.trim();
     var okE = emailRe.test(email), okP = validPhone(phone);
     emailEl.classList.toggle('bad', !okE); document.getElementById('emailErr').classList.toggle('show', !okE);
-    phoneEl.classList.toggle('bad', !okP); document.getElementById('phoneErr').classList.toggle('show', !okP);
+    document.getElementById('phoneCombo').classList.toggle('bad', !okP); document.getElementById('phoneErr').textContent = sel[0]==='IN' ? 'Enter a valid 10-digit mobile number.' : 'Please enter a valid phone number for ' + sel[1] + '.'; document.getElementById('phoneErr').classList.toggle('show', !okP);
     if(!okE || !okP){ (okE ? phoneEl : emailEl).focus(); return; }
 
     // Typed values are never stored or sent anywhere. They only gate this step.
@@ -784,6 +1119,17 @@
       setTimeout(function(){ document.getElementById('scanEmail').focus({preventScroll:true}); }, 450);
     });
     upd();
+  })();
+
+
+  // personalised-steps samples: play only while visible
+  (function(){
+    var ms = document.querySelectorAll('.mapsim');
+    if(!ms.length) return;
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('play', e.isIntersecting); }); }, {threshold:0.35});
+      ms.forEach(function(m){ io.observe(m); });
+    } else { ms.forEach(function(m){ m.classList.add('play'); }); }
   })();
 
   // how it works: animate only while visible; button scrolls to the form
