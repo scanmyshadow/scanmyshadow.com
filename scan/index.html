@@ -81,14 +81,14 @@
   :focus-visible{outline:2px solid var(--purple); outline-offset:2px; border-radius:4px;}
   .wrap{max-width:1040px; margin:0 auto; padding:0 20px;}
 
-  .top{padding:16px 0; border-bottom:1px solid var(--line);}
+  .top{padding:8px 0; border-bottom:1px solid var(--line);}
   .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px;}
   .logo img{height:30px; width:auto; display:block;}
   .logo .logo-dark-img{display:none;}
   html[data-theme="dark"] .logo .logo-full{display:none;}
   html[data-theme="dark"] .logo .logo-dark-img{display:block;}
   .top-right{display:flex; align-items:center; gap:14px;}
-  .theme-toggle{display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); cursor:pointer; flex-shrink:0; transition:border-color .2s ease;}
+  .theme-toggle{display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); cursor:pointer; flex-shrink:0; transition:border-color .2s ease;}
   .theme-toggle:hover{border-color:var(--purple);}
   .theme-toggle svg{width:18px; height:18px; stroke:var(--ink); display:block;}
   .theme-toggle .icon-sun{display:none;}
@@ -674,6 +674,14 @@
   @keyframes chB{0%,33%{opacity:0; transform:translateY(-4px);} 38%,92%{opacity:1; transform:none;} 98%,100%{opacity:0;}}
   @keyframes chC{0%,55%{opacity:0; transform:translateY(-4px);} 60%,92%{opacity:1; transform:none;} 98%,100%{opacity:0;}}
   @keyframes tagP{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,0);} 50%{box-shadow:0 0 0 3px rgba(248,113,113,.18);}}
+
+  .auth-badges{display:flex; gap:8px; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
+  .auth-badges[hidden]{display:none;}
+  .ab{flex:1 1 0; min-width:0; display:flex; align-items:center; gap:8px; padding:8px 9px; border-radius:12px; background:var(--bg-tint); border:1px solid var(--line);}
+  .ab svg{flex:0 0 18px; width:18px; height:18px; padding:4px; box-sizing:content-box; border-radius:8px; color:var(--ok); background:color-mix(in srgb,var(--ok) 14%,transparent);}
+  .ab b{display:block; font-size:11.5px; white-space:nowrap; line-height:1.25; color:var(--ink);}
+  .ab small{display:block; font-size:10.5px; line-height:1.3; color:var(--ink-soft);}
+  @media(max-width:380px){ .ab{padding:7px;} .ab b{font-size:11.5px;} .ab small{font-size:10px;} }
 </style>
 </head>
 <body>
@@ -763,6 +771,10 @@
       <div class="secure">
         <svg viewBox="0 0 24 24" fill="none"><path d="M18.5 3L14 10.5H18L9.5 21L12 13.5H8L12.5 3H18.5Z" fill="#528FF0"/></svg>
         <span>Secure payment via Razorpay &bull; Apple Pay</span>
+      </div>
+      <div class="auth-badges" id="authBadges" hidden>
+        <span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 8.3 7.5 9.5 4.4-1.2 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span><b>MSME registered</b><small>Govt. of India</small></span></span>
+        <span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="m9.7 15.5 1.7 1.7 3-3.3"/></svg><span><b>DPDP Act aligned</b><small>Consent-first</small></span></span>
       </div>
     </div>
   </div>
@@ -1023,6 +1035,15 @@
   var started = false;
 
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // India-only authority badges (MSME / DPDP): follow geo-price.js
+  (function(){
+    var box=document.getElementById('authBadges'); if(!box) return;
+    function sync(){ box.hidden = (window.SMS_CURRENCY||'INR')==='USD'; }
+    sync();
+    var tag=document.querySelector('.price-tag');
+    if(tag && window.MutationObserver) new MutationObserver(sync).observe(tag,{childList:true,characterData:true,subtree:true});
+  })();
 
   // "Leaked from companies" sample: number climbs 0 -> 26 in step with the 10s CSS loop
   (function(){
