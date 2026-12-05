@@ -570,10 +570,11 @@
     .top-note{display:none;}
   }
 
-  .sub-short,.pdm{display:none;}
+  .sub-short{display:none;}
   @media(max-width:600px){
     .sub .sub-long{display:none;} .sub .sub-short{display:inline;}
     .sub{font-size:16px; margin-top:14px;}
+  }
     /* pills: staggered pop-in, moving icons, light sweep */
     .pills{position:relative;}
     .pills::after{content:""; position:absolute; inset:0; background:linear-gradient(105deg,transparent 35%,rgba(139,111,255,.18) 50%,transparent 65%); transform:translateX(-100%); animation:pSweep 4.5s ease-in-out 1.6s infinite; pointer-events:none;}
@@ -603,7 +604,6 @@
     .pdm-was s{text-decoration-thickness:2px; text-decoration-color:var(--danger);}
     .pdm.done .pdm-chip{opacity:1; transform:none; box-shadow:0 8px 22px -6px rgba(22,163,74,.55);}
     .pdm.done .pdm-was{opacity:1;}
-  }
   @keyframes pIn{to{opacity:1; transform:none;}}
   @keyframes pSweep{0%{transform:translateX(-100%);} 45%,100%{transform:translateX(100%);}}
   @keyframes pClock{to{transform:rotate(360deg);}}
@@ -620,7 +620,6 @@
   }
 
   .pch{display:none;}
-  @media(max-width:600px){
     .pdm{margin-bottom:12px;}
     .pch{display:grid; grid-template-columns:1fr 1.12fr; gap:10px; margin:0 0 20px;}
     .pch > div{position:relative; border-radius:16px; padding:12px 11px;}
@@ -637,7 +636,6 @@
     .pch-no li{color:var(--ink-soft);} .pch-no li::before{content:"\2715"; color:var(--danger);}
     .pch-yes li{color:var(--ink);} .pch-yes li::before{content:"\2713"; color:var(--ok);}
     .pch-best{position:absolute; top:-10px; right:10px; font-size:10.5px; font-weight:700; color:#fff; background:#5B3DE4; padding:3px 8px; border-radius:999px;}
-  }
   @keyframes pYes{0%,70%,100%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6);} 25%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6),0 0 0 4px rgba(123,92,250,.22);}}
   @media(prefers-reduced-motion:reduce){ .pch-yes{animation:none;} }
 </style>
