@@ -140,21 +140,33 @@
   .tile .ic svg{width:20px; height:20px;}
   .tile h3{font-family:'Space Grotesk',sans-serif; font-size:16.5px; margin-bottom:6px;}
   .tile p{font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
-  .vis{position:relative; height:158px; border-radius:13px; overflow:hidden; margin-bottom:16px; border:1px solid var(--line);}
-  .vis-stat{background:linear-gradient(160deg,var(--purple-mist),var(--surface) 85%); padding:16px 16px 0;}
-  .vis-num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:34px; line-height:1; letter-spacing:-0.02em; color:var(--purple-deep);}
-  .vis-lab{font-size:12px; color:var(--ink-soft); margin:3px 0 12px;}
-  .vis-row{display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:7px 9px; margin-bottom:6px;}
-  .vis-av{width:20px; height:20px; border-radius:50%; background:var(--purple-mist); border:1px solid var(--line); flex-shrink:0;}
-  .vis-bar{height:6px; border-radius:4px; background:var(--line); flex:1;}
-  .vis-bar.s{flex:0 0 34%;}
-  .vis-chips{display:flex; flex-wrap:wrap; gap:6px;}
-  .vis-chip{font-size:11.5px; font-weight:600; color:var(--purple-deep); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:5px 10px;}
+  .vis{position:relative; border-radius:16px; overflow:hidden; margin-bottom:18px; background:linear-gradient(160deg,#1E1733 0%,#120F1E 70%); border:1px solid rgba(139,111,255,.28); box-shadow:0 14px 34px rgba(43,29,102,.22), inset 0 1px 0 rgba(255,255,255,.06); color:#ECE9F7;}
+  .vis::before{content:""; position:absolute; width:220px; height:220px; right:-70px; top:-90px; background:radial-gradient(circle,rgba(123,92,250,.45),transparent 65%); pointer-events:none;}
+  .vis-bar{position:relative; display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid rgba(255,255,255,.07); font-size:10.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#B8B4CC;}
+  .vis-bar i{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.18);}
+  .vis-bar i:first-child{background:#8B6FFF;}
+  .vis-bar span{margin-left:6px;}
+  .vis-body{position:relative; padding:14px 14px 16px;}
+  .vis-head{display:flex; align-items:baseline; gap:8px; margin-bottom:12px;}
+  .vis-num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:34px; line-height:1; letter-spacing:-0.03em; background:linear-gradient(135deg,#E2D8FF,#9D84FF); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .vis-lab{font-size:12.5px; color:#C9C5DA;}
+  .vis-row{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:8px 10px; margin-top:6px; font-size:12.5px; color:#ECE9F7;}
+  .vis-ic{width:24px; height:24px; border-radius:7px; display:flex; align-items:center; justify-content:center; background:rgba(139,111,255,.2); color:#C9B8FF; font-size:11px; font-weight:700; flex-shrink:0;}
+  .vis-ic svg{width:13px; height:13px;}
+  .vis-row .t{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .vis-tag{font-size:10.5px; font-weight:600; border-radius:999px; padding:3px 8px; white-space:nowrap; background:rgba(139,111,255,.18); color:#D4C8FF;}
+  .vis-tag.r{background:rgba(248,113,113,.15); color:#FCA5A5;}
+  .vis-more{font-size:11.5px; color:#B8B4CC; margin-top:9px; padding-left:2px;}
+  .vis-map{position:relative; height:166px;}
   .vis-map img{width:100%; height:100%; object-fit:cover; display:block;}
-  .vis-map .ov{position:absolute; left:10px; bottom:10px; background:var(--ov); border:1px solid var(--line); border-radius:10px; padding:7px 10px; box-shadow:0 6px 18px rgba(43,29,102,.10);}
-  .vis-map .ov b{display:block; font-size:9px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--purple-deep);}
-  .vis-map .ov strong{display:block; font-size:12px; margin-top:2px;}
-  .vis-map .ov small{display:block; font-size:10.5px; color:var(--ink-soft); margin-top:1px;}
+  .vis-map .ov{position:absolute; left:10px; bottom:10px; background:rgba(18,15,30,.9); border:1px solid rgba(139,111,255,.35); border-radius:10px; padding:7px 10px; box-shadow:0 6px 18px rgba(0,0,0,.3); backdrop-filter:blur(4px);}
+  .vis-map .ov b{display:block; font-size:9px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#C9B8FF;}
+  .vis-map .ov strong{display:block; font-size:12px; margin-top:2px; color:#fff;}
+  .vis-map .ov small{display:block; font-size:10.5px; color:#C9C5DA; margin-top:1px;}
+  .vis-pin{position:absolute; left:58%; top:38%; width:14px; height:14px; border-radius:50%; background:#8B6FFF; border:2px solid #fff; box-shadow:0 0 0 0 rgba(123,92,250,.6); animation:pin 2.2s ease-out infinite;}
+  @keyframes pin{0%{box-shadow:0 0 0 0 rgba(123,92,250,.55);}100%{box-shadow:0 0 0 18px rgba(123,92,250,0);}}
+  @media (prefers-reduced-motion:reduce){.vis-pin{animation:none;}}
+  html[data-theme="dark"] .vis{box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);}
   .vis-note{font-size:12px; color:var(--ink-faint); text-align:center; max-width:560px; margin:18px auto 0; line-height:1.6;}
   .step-n{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--purple-deep); font-size:13px; letter-spacing:0.08em; margin-bottom:8px;}
 
@@ -251,28 +263,40 @@
     <p class="lead">Findings come from public sources and breach data tied to your own phone and email.</p>
     <div class="grid3">
       <div class="tile">
-        <div class="vis vis-stat" role="img" aria-label="Example: 22 accounts found, shown as a list of account matches">
-          <div class="vis-num">22</div>
-          <div class="vis-lab">accounts found</div>
-          <div class="vis-row"><span class="vis-av"></span><span class="vis-bar"></span><span class="vis-bar s"></span></div>
-          <div class="vis-row"><span class="vis-av"></span><span class="vis-bar"></span><span class="vis-bar s"></span></div>
+        <div class="vis" role="img" aria-label="Example from a real report: 22 accounts found, including usernames, profile names and account activity since 2013">
+          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Accounts</span></div>
+          <div class="vis-body">
+            <div class="vis-head"><span class="vis-num">22</span><span class="vis-lab">accounts found</span></div>
+            <div class="vis-row"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span class="t">s&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span><span class="vis-tag">Username</span></div>
+            <div class="vis-row"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10h5M8 14h8"/></svg></span><span class="t">S&bull;&bull;&bull;&bull; G&bull;&bull;&bull;&bull;</span><span class="vis-tag">Profile name</span></div>
+            <div class="vis-row"><span class="vis-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="t">Active since 2013</span><span class="vis-tag">Activity</span></div>
+          </div>
         </div>
         <h3>Accounts and profiles</h3>
         <p>Old and forgotten accounts, profiles and linked apps connected to your phone or email.</p>
       </div>
       <div class="tile">
-        <div class="vis vis-stat" role="img" aria-label="Example: 26 past data leaks found, including Canva, LinkedIn and Zoom">
-          <div class="vis-num">26</div>
-          <div class="vis-lab">past data leaks found</div>
-          <div class="vis-chips"><span class="vis-chip">Canva</span><span class="vis-chip">LinkedIn</span><span class="vis-chip">Zoom</span><span class="vis-chip">and more</span></div>
+        <div class="vis" role="img" aria-label="Example from a real report: 26 past data leaks found, including Canva, LinkedIn and Zoom">
+          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Data leaks</span></div>
+          <div class="vis-body">
+            <div class="vis-head"><span class="vis-num">26</span><span class="vis-lab">past data leaks found</span></div>
+            <div class="vis-row"><span class="vis-ic">C</span><span class="t">Canva</span><span class="vis-tag r">Email exposed</span></div>
+            <div class="vis-row"><span class="vis-ic">in</span><span class="t">LinkedIn</span><span class="vis-tag r">Email exposed</span></div>
+            <div class="vis-row"><span class="vis-ic">Z</span><span class="t">Zoom</span><span class="vis-tag r">Email exposed</span></div>
+            <div class="vis-more">+ 23 more in the full report</div>
+          </div>
         </div>
         <h3>Password and data leaks</h3>
         <p>Which breaches your details appeared in, and what was exposed in each one.</p>
       </div>
       <div class="tile">
-        <div class="vis vis-map">
-          <img src="/rishikesh.webp" width="800" height="300" loading="lazy" alt="Redacted map from a real report showing an approximate location area">
-          <div class="ov"><b>Location found</b><strong>Rishikesh, India</strong><small>Exact point hidden</small></div>
+        <div class="vis">
+          <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Location signal</span></div>
+          <div class="vis-map">
+            <img id="mapImg" src="/rishikesh.webp" width="800" height="300" loading="lazy" alt="Redacted map from a real report showing an approximate location area in Rishikesh, India">
+            <span class="vis-pin" aria-hidden="true"></span>
+            <div class="ov"><b>Location found</b><strong id="mapCity">Rishikesh, India</strong><small>Exact point hidden</small></div>
+          </div>
         </div>
         <h3>Location signals and next steps</h3>
         <p>Map locations that may be linked to you, plus clear steps to lock down what you find.</p>
@@ -335,6 +359,23 @@
   var started = false;
 
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // location example follows the visitor's market: India sees Rishikesh, everyone else sees Buenos Aires
+  (function(){
+    var img = document.getElementById('mapImg'), city = document.getElementById('mapCity');
+    var last = '';
+    function sync(){
+      var usd = (window.SMS_CURRENCY || 'INR') === 'USD';
+      var key = usd ? 'us' : 'in';
+      if(key === last) return; last = key;
+      img.src = usd ? '/pushkar.webp' : '/rishikesh.webp';
+      img.alt = 'Redacted map from a real report showing an approximate location area in ' + (usd ? 'Buenos Aires, Argentina' : 'Rishikesh, India');
+      city.textContent = usd ? 'Buenos Aires, Argentina' : 'Rishikesh, India';
+    }
+    sync();
+    var tag = document.querySelector('.price-tag');
+    if(tag && window.MutationObserver) new MutationObserver(sync).observe(tag, {childList:true, characterData:true, subtree:true});
+  })();
 
   // light / dark toggle (same storage key as the main site)
   (function(){
