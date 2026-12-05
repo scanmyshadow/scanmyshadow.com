@@ -268,6 +268,12 @@
   .grid3.swipe{position:relative; display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 0 14px; scrollbar-width:none; overscroll-behavior-x:contain; scroll-behavior:smooth;}
   .grid3.swipe::-webkit-scrollbar{display:none;}
   .grid3.swipe .tile{flex:0 0 40%; scroll-snap-align:center; min-width:0;}
+  .tile .vis{height:280px; display:flex; flex-direction:column;}
+  .tile .vis-bar{flex:none;}
+  .tile .vis-body{flex:1; min-height:0;}
+  .tile .vis-map{flex:1; height:auto; min-height:0;}
+  .tile .vis-map img{position:absolute; inset:0;}
+  @media(max-width:460px){ .tile .vis{height:300px;} }
   .swipe-dots{display:flex; justify-content:center; gap:8px; margin-top:4px;}
   .swipe-dots button{width:7px; height:7px; padding:0; border:0; border-radius:50%; background:var(--line); cursor:pointer; transition:width .25s ease, background .25s ease; position:relative;}
   .swipe-dots button::after{content:""; position:absolute; inset:-10px;}
@@ -276,6 +282,11 @@
     .grid3.swipe{margin-left:-20px; margin-right:-20px; padding:4px 20px 14px; scroll-padding:0 20px;}
     .grid3.swipe .tile{flex-basis:84%; max-width:340px;}
   }
+  .float-cta{position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translate(-50%,24px); z-index:50; display:inline-flex; align-items:center; gap:8px; border:0; cursor:pointer; background:var(--btn); color:#fff; font-family:'Inter',sans-serif; font-weight:600; font-size:15px; padding:14px 24px; border-radius:999px; box-shadow:0 12px 30px rgba(123,92,250,.45); opacity:0; pointer-events:none; visibility:hidden; transition:opacity .25s ease, transform .25s ease, visibility .25s;}
+  .float-cta.show{opacity:1; transform:translate(-50%,0); pointer-events:auto; visibility:visible;}
+  .float-cta:hover{background:var(--btn-hover);}
+  .float-cta svg{width:16px; height:16px;}
+  @media(prefers-reduced-motion:reduce){ .float-cta{transition:none;} }
   .faq{max-width:720px; margin:28px auto 0;}
   details{border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-bottom:10px; padding:0 18px;}
   summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:600; font-size:14.5px; display:flex; justify-content:space-between; gap:14px; align-items:center;}
@@ -287,7 +298,9 @@
   .final{text-align:center;}
   .final .btn{max-width:360px; margin:22px auto 0; display:block;}
   footer{padding:26px 0 34px; border-top:1px solid var(--line); text-align:center; font-size:12.5px; color:var(--ink-faint);}
-  footer a{color:var(--ink-soft); text-decoration:none; display:inline-block; padding:12px 10px;}
+  .foot-links{display:flex; justify-content:center; flex-wrap:nowrap; gap:2px;}
+  footer a{color:var(--ink-soft); text-decoration:none; display:inline-block; padding:12px 7px; white-space:nowrap;}
+  @media(max-width:380px){ footer{font-size:12px;} footer a{padding:12px 5px;} }
   footer a:hover{color:var(--purple-deep);}
 
   @media(max-width:860px){
@@ -351,7 +364,7 @@
           <input type="tel" id="scanPhone" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210">
           <div class="err" id="phoneErr">Please enter a valid phone number.</div>
         </div>
-        <label class="agree" id="agreeBox" for="agree"><input type="checkbox" id="agree"><span>I agree that Scan My Shadow may use the email and phone number I enter to run this scan and prepare my report, as explained in the <a href="https://legal.scanmyshadow.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I also accept the <a href="https://legal.scanmyshadow.com/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="https://legal.scanmyshadow.com/refund.html" target="_blank" rel="noopener">Refund Policy</a>. I can withdraw my consent at any time.</span></label>
+        <label class="agree" id="agreeBox" for="agree"><input type="checkbox" id="agree"><span>I agree that Scan My Shadow may use the email and phone number I enter to run this scan and prepare my report, as explained in the <a href="https://legal.scanmyshadow.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I also accept the <a href="https://legal.scanmyshadow.com/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="https://legal.scanmyshadow.com/refund.html" target="_blank" rel="noopener">Refund Policy</a>.</span></label>
         <button type="submit" class="btn locked" id="scanBtn" disabled>Start my scan</button>
         <p class="lock-hint" id="lockHint">Tick the box above to continue.</p>
       </form>
@@ -534,9 +547,10 @@
 </section>
 </main>
 
+<button type="button" class="float-cta" id="floatCta" aria-label="Go to the form and start my scan" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Start my scan</button>
 <footer>
   <div class="wrap">
-    <div>
+    <div class="foot-links">
       <a href="https://legal.scanmyshadow.com/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>
       <a href="https://legal.scanmyshadow.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
       <a href="https://legal.scanmyshadow.com/refund.html" target="_blank" rel="noopener">Refund Policy</a>
@@ -746,6 +760,30 @@
     }
     box.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
     dots.forEach(function(d,i){ d.addEventListener('click', function(){ box.scrollTo({left: slides[i].offsetLeft - (box.clientWidth - slides[i].offsetWidth)/2, behavior:'smooth'}); }); });
+  })();
+
+
+  // floating "Start my scan" button: appears from the plan section onward, hides when the form or final CTA is on screen
+  (function(){
+    var f = document.getElementById('floatCta'), plan = document.getElementById('plan'), card = document.getElementById('scanCard'), bottom = document.getElementById('bottomBtn');
+    if(!f || !plan) return;
+    var tick = false;
+    function inView(el){ var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
+    function upd(){
+      tick = false;
+      var past = plan.getBoundingClientRect().top < window.innerHeight * 0.7;
+      var show = past && !inView(card) && !inView(bottom);
+      f.classList.toggle('show', show);
+      f.tabIndex = show ? 0 : -1;
+    }
+    window.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
+    window.addEventListener('resize', upd);
+    f.addEventListener('click', function(){
+      track('ad_landing_float_cta',{currency:cur()});
+      card.scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(function(){ document.getElementById('scanEmail').focus({preventScroll:true}); }, 450);
+    });
+    upd();
   })();
 
   // how it works: animate only while visible; button scrolls to the form
