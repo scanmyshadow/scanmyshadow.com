@@ -242,6 +242,15 @@
   .plan-n{width:30px; height:30px; border-radius:50%; flex-shrink:0; background:var(--purple-mist); color:var(--purple-deep); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;}
   .plan-note{font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:12px;}
   @media(max-width:820px){ .plan{grid-template-columns:1fr; gap:28px;} }
+  .swipe-dots{display:none;}
+  @media(max-width:860px){
+    .grid3.swipe{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; margin-left:-20px; margin-right:-20px; padding:4px 20px 14px; scroll-padding:0 20px; scrollbar-width:none; overscroll-behavior-x:contain;}
+    .grid3.swipe::-webkit-scrollbar{display:none;}
+    .grid3.swipe .tile{flex:0 0 84%; max-width:340px; scroll-snap-align:center;}
+    .swipe-dots{display:flex; justify-content:center; gap:8px; margin-top:4px;}
+    .swipe-dots i{width:7px; height:7px; border-radius:50%; background:var(--line); transition:width .25s ease, background .25s ease;}
+    .swipe-dots i.on{width:22px; border-radius:6px; background:var(--purple);}
+  }
   .faq{max-width:720px; margin:28px auto 0;}
   details{border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-bottom:10px; padding:0 18px;}
   summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:600; font-size:14.5px; display:flex; justify-content:space-between; gap:14px; align-items:center;}
@@ -333,7 +342,7 @@
   <div class="wrap">
     <h2 class="title">What your report shows</h2>
     <p class="lead">Findings come from public sources and breach data tied to your own phone and email.</p>
-    <div class="grid3">
+    <div class="grid3 swipe" id="reportCards" role="region" aria-label="Report examples, swipe to see more" tabindex="0">
       <div class="tile">
         <div class="vis" role="img" aria-label="Example from a real report: 22 accounts linked to one email, including usernames, names and activity since 2013">
           <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Your accounts</span></div>
@@ -374,6 +383,7 @@
         <p>Places that show up online next to your phone or email, such as Google Maps activity. We show only the approximate area, with simple steps to fix what you find.</p>
       </div>
     </div>
+    <div class="swipe-dots" id="reportDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <p class="vis-note">Examples come from a real report, with personal details removed. Your results may show more or less, depending on what is publicly available.</p>
   </div>
 </section>
@@ -638,6 +648,21 @@
     setTimeout(startPayment, 700);
   });
 
+
+
+  // report cards: swipe on phones, dots follow the swipe
+  (function(){
+    var box = document.getElementById('reportCards'), dots = document.querySelectorAll('#reportDots i');
+    if(!box || !dots.length) return;
+    var tiles = box.querySelectorAll('.tile'), tick = false;
+    function upd(){
+      tick = false;
+      var mid = box.scrollLeft + box.clientWidth / 2, best = 0, bd = 1e9;
+      tiles.forEach(function(t,i){ var d = Math.abs(t.offsetLeft + t.offsetWidth/2 - mid); if(d < bd){ bd = d; best = i; } });
+      dots.forEach(function(d,i){ d.classList.toggle('on', i === best); });
+    }
+    box.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
+  })();
 
   // how it works: animate only while visible; button scrolls to the form
   (function(){
