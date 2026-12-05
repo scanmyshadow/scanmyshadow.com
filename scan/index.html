@@ -219,7 +219,6 @@
   .vis-tag{font-size:10.5px; font-weight:600; border-radius:999px; padding:3px 8px; white-space:nowrap; background:rgba(139,111,255,.18); color:#D4C8FF;}
   .vis-tag.r{background:rgba(248,113,113,.15); color:#FCA5A5;}
   .vis-more{font-size:11.5px; color:#B8B4CC; margin-top:9px; padding-left:2px;}
-  .cl-more{margin-top:8px;}
   .vis-map{position:relative; height:166px;}
   .vis-map img{width:100%; height:100%; object-fit:cover; display:block;}
   .vis-map .ov{position:absolute; left:10px; bottom:10px; background:rgba(18,15,30,.9); border:1px solid rgba(139,111,255,.35); border-radius:10px; padding:7px 10px; box-shadow:0 6px 18px rgba(0,0,0,.3); backdrop-filter:blur(4px);}
@@ -640,34 +639,47 @@
   @keyframes pYes{0%,70%,100%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6);} 25%{box-shadow:0 14px 30px -14px rgba(91,61,228,.6),0 0 0 4px rgba(123,92,250,.22);}}
   @media(prefers-reduced-motion:reduce){ .pch-yes{animation:none;} }
 
-  /* animated "Leaked from companies" sample: one company at a time. Original mock-up, brand-tinted letter tiles, not real logos */
-  .cl-feed{position:relative; height:132px;}
-  .cl{position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:8px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09);}
+  /* animated "Leaked from companies": one company at a time, big centred logo. Original mock-up, brand-tinted letter tiles, not real logos */
+  .cl-stage{position:absolute; inset:0;}
+  .cl{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4px 10px 24px;}
   .cl:not(.cl1){display:none;}
-  .cl-row{display:flex; align-items:center; gap:11px;}
-  .vis-ic.lg{color:#fff; width:40px; height:40px; border-radius:11px; font-size:15px; box-shadow:0 6px 14px -4px rgba(0,0,0,.55);}
-  .cl-name{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:19px; color:#fff;}
-  .lg-canva{background:linear-gradient(135deg,#19C6D6,#7B2FF7);}
-  .lg-in{background:#0A66C2;}
-  .lg-zoom{background:#2D8CFF;}
-  .cl-tag{font-size:11.5px; padding:4px 10px;}
-  .cl-chips{display:flex; flex-wrap:nowrap; gap:5px;}
-  .cl-chips span{font-size:10.5px; font-weight:600; color:#FCA5A5; background:rgba(248,113,113,.12); border:1px solid rgba(248,113,113,.28); border-radius:7px; padding:2px 7px; white-space:nowrap;}
-  .cl-chips span::before{content:"\00D7"; margin-right:4px; font-weight:700;}
+  .cl-logo-wrap{position:relative; width:84px; height:84px; display:grid; place-items:center; margin-bottom:10px;}
+  .cl-ring{position:absolute; inset:-6px; border-radius:30px; background:conic-gradient(from 0deg,rgba(139,111,255,0),rgba(139,111,255,.85),rgba(34,197,94,.6),rgba(139,111,255,0) 70%); -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px)); mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px)); border-radius:50%; opacity:.9;}
+  .cl-logo{position:relative; width:72px; height:72px; border-radius:20px; display:grid; place-items:center; color:#fff; font:700 30px/1 'Space Grotesk',sans-serif; letter-spacing:-.02em; box-shadow:0 18px 40px -10px rgba(0,0,0,.7),0 0 46px -6px var(--gl,rgba(139,111,255,.6)), inset 0 1px 0 rgba(255,255,255,.28);}
+  .lg-canva{background:linear-gradient(135deg,#19C6D6,#7B2FF7); --gl:rgba(123,47,247,.65);}
+  .lg-in{background:linear-gradient(160deg,#1877D9,#0A58A8); --gl:rgba(10,102,194,.7);}
+  .lg-zoom{background:linear-gradient(160deg,#4AA3FF,#1F74E8); --gl:rgba(45,140,255,.7);}
+  .cl-name{font:700 21px/1.1 'Space Grotesk',sans-serif; color:#fff; letter-spacing:-.01em;}
+  .cl-lbl{margin:10px 0 9px; font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#FCA5A5; display:flex; align-items:center; gap:8px;}
+  .cl-lbl::before,.cl-lbl::after{content:""; width:18px; height:1px; background:linear-gradient(90deg,transparent,rgba(248,113,113,.6));}
+  .cl-lbl::after{transform:scaleX(-1);}
+  .cl-chips{display:flex; flex-wrap:nowrap; justify-content:center; gap:5px; max-width:100%;}
+  .cl-chip{display:inline-flex; align-items:center; gap:5px; white-space:nowrap; font-size:11.5px; font-weight:600; color:#FFE4E4; padding:5px 9px 5px 8px; border-radius:999px; background:linear-gradient(180deg,rgba(248,113,113,.22),rgba(248,113,113,.10)); border:1px solid rgba(248,113,113,.38); box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px -8px rgba(248,113,113,.6);}
+  .cl-chip svg{width:12px; height:12px; flex:0 0 12px; color:#FCA5A5;}
+  .cl-dots{position:absolute; left:0; right:0; bottom:10px; display:flex; justify-content:center; gap:6px;}
+  .cl-dots i{width:6px; height:6px; border-radius:6px; background:rgba(255,255,255,.18);}
+  .tile .vis-body.cl-body{position:relative;}
   @media(prefers-reduced-motion:no-preference){
     .cl:not(.cl1){display:flex;}
     .cl{opacity:0; animation:clCycle 12s ease-in-out infinite; animation-delay:var(--d);}
-    .cl .vis-ic.lg{animation:clPop 12s infinite; animation-delay:var(--d);}
-    .cl-tag,.cl-chips span{opacity:0; animation:clIn 12s ease-out infinite; animation-delay:calc(var(--d) + .35s);}
-    .cl-chips span:nth-child(1){animation-delay:calc(var(--d) + .6s);}
-    .cl-chips span:nth-child(2){animation-delay:calc(var(--d) + .85s);}
-    .cl-chips span:nth-child(3){animation-delay:calc(var(--d) + 1.1s);}
-    .cl-tag{animation-delay:calc(var(--d) + .3s);}
+    .cl-logo{animation:clPop 12s infinite; animation-delay:var(--d);}
+    .cl-ring{animation:clSpin 3.5s linear infinite;}
+    .cl-name,.cl-lbl{opacity:0; animation:clIn 12s ease-out infinite; animation-delay:calc(var(--d) + .3s);}
+    .cl-lbl{animation-delay:calc(var(--d) + .55s);}
+    .cl-chip{opacity:0; animation:clIn 12s ease-out infinite;}
+    .cl-chip:nth-child(1){animation-delay:calc(var(--d) + .8s);}
+    .cl-chip:nth-child(2){animation-delay:calc(var(--d) + 1.05s);}
+    .cl-chip:nth-child(3){animation-delay:calc(var(--d) + 1.3s);}
+    .cl-dots i{animation:clDot 12s infinite;}
+    .cl-dots i:nth-child(2){animation-delay:4s;} .cl-dots i:nth-child(3){animation-delay:8s;}
   }
-  @media(max-width:460px){ .cl-feed{height:150px;} .cl-chips{flex-wrap:wrap;} .vis-ic.lg{width:36px; height:36px;} .cl-name{font-size:18px;} }
-  @keyframes clCycle{0%{opacity:0; transform:translateX(28px);} 3%,30%{opacity:1; transform:none;} 33.3%,100%{opacity:0; transform:translateX(-28px);}}
-  @keyframes clPop{0%{transform:scale(.4);} 2.5%{transform:scale(1.15);} 4.5%,100%{transform:scale(1);}}
-  @keyframes clIn{0%{opacity:0; transform:translateY(-4px);} 2.5%,30%{opacity:1; transform:none;} 33.3%,100%{opacity:0;}}
+  @media(prefers-reduced-motion:reduce){ .cl-dots i:first-child{width:16px; background:#8B6FFF;} }
+  @media(max-width:460px){ .cl-chips{flex-wrap:wrap; max-width:250px;} .cl-logo-wrap{width:76px; height:76px; margin-bottom:8px;} .cl-logo{width:64px; height:64px; font-size:27px; border-radius:18px;} .cl-name{font-size:19px;} .cl-lbl{margin:8px 0 7px;} }
+  @keyframes clCycle{0%{opacity:0; transform:scale(.96);} 3%,30%{opacity:1; transform:none;} 33.3%,100%{opacity:0; transform:scale(1.03);}}
+  @keyframes clPop{0%{transform:scale(.5) rotate(-8deg);} 3%{transform:scale(1.12) rotate(2deg);} 5%,100%{transform:none;}}
+  @keyframes clIn{0%{opacity:0; transform:translateY(6px);} 2.5%,30%{opacity:1; transform:none;} 33.3%,100%{opacity:0;}}
+  @keyframes clSpin{to{transform:rotate(360deg);}}
+  @keyframes clDot{0%,33%{width:16px; background:#8B6FFF;} 33.4%,100%{width:6px; background:rgba(255,255,255,.18);}}
 
   .auth-badges{display:flex; gap:10px; margin-top:17px; padding-top:17px; border-top:1px dashed var(--line);}
   .auth-badges[hidden]{display:none;}
@@ -792,16 +804,10 @@
         <p>Places you have visited can show up online unless you change your settings, such as your Google Maps activity. We show only the approximate area, with simple steps to fix it.</p>
       </div>
       <div class="tile">
-        <div class="vis" role="img" aria-label="Example from a real report: 26 company leaks had one email, including Canva, LinkedIn and Zoom">
+        <div class="vis" role="img" aria-label="Example from a real report: companies whose leaks included one email, such as Canva, LinkedIn and Zoom, and what each one leaked">
           <div class="vis-bar" aria-hidden="true"><i></i><i></i><i></i><span>Leaked from companies</span></div>
-          <div class="vis-body">
-            <div class="vis-head"><span class="vis-num" id="lkNum">26</span><span class="vis-lab">companies leaked your account in internal hacks</span></div>
-            <div class="cl-feed">
-              <div class="cl cl1" style="--d:0s"><div class="cl-row"><span class="vis-ic lg lg-canva">C</span><span class="cl-name">Canva</span></div><span class="vis-tag r cl-tag">Email was leaked</span><div class="cl-chips"><span>Email</span><span>Name</span><span>Password</span></div></div>
-              <div class="cl cl2" style="--d:4s"><div class="cl-row"><span class="vis-ic lg lg-in">in</span><span class="cl-name">LinkedIn</span></div><span class="vis-tag r cl-tag">Email was leaked</span><div class="cl-chips"><span>Email</span><span>Password</span></div></div>
-              <div class="cl cl3" style="--d:8s"><div class="cl-row"><span class="vis-ic lg lg-zoom">Z</span><span class="cl-name">Zoom</span></div><span class="vis-tag r cl-tag">Email was leaked</span><div class="cl-chips"><span>Email</span><span>Password</span></div></div>
-            </div>
-            <div class="vis-more cl-more">+ 23 more in the full report</div>
+          <div class="vis-body cl-body">
+            <div class="cl-stage"><div class="cl cl1" style="--d:0s"><div class="cl-logo-wrap"><span class="cl-ring" aria-hidden="true"></span><span class="cl-logo lg-canva">C</span></div><div class="cl-name">Canva</div><div class="cl-lbl">What was leaked</div><div class="cl-chips"><span class="cl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Email</span><span class="cl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>Name</span><span class="cl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"/></svg>Password</span></div></div><div class="cl cl2" style="--d:4s"><div class="cl-logo-wrap"><span class="cl-ring" aria-hidden="true"></span><span class="cl-logo lg-in">in</span></div><div class="cl-name">LinkedIn</div><div class="cl-lbl">What was leaked</div><div class="cl-chips"><span class="cl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Email</span><span class="cl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"/></svg>Password</span></div></div><div class="cl cl3" style="--d:8s"><div class="cl-logo-wrap"><span class="cl-ring" aria-hidden="true"></span><span class="cl-logo lg-zoom">Z</span></div><div class="cl-name">Zoom</div><div class="cl-lbl">What was leaked</div><div class="cl-chips"><span class="cl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Email</span><span class="cl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"/></svg>Password</span></div></div><div class="cl-dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
           </div>
         </div>
         <h3>Leaked from companies</h3>
@@ -1040,19 +1046,6 @@
     if(tag && window.MutationObserver) new MutationObserver(sync).observe(tag,{childList:true,characterData:true,subtree:true});
   })();
 
-  // "Leaked from companies" sample: number climbs 0 -> 26 at the start of each 12s loop
-  (function(){
-    var el=document.getElementById('lkNum'); if(!el) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var CYC=12000, t0=performance.now();
-    function f(t){
-      var k=((t-t0)%CYC)/CYC, v;
-      if(k<0.02) v=0; else if(k<0.12) v=Math.round(26*(1-Math.pow(1-(k-0.02)/0.10,2.2))); else v=26;
-      var txt=String(v); if(el.textContent!==txt) el.textContent=txt;
-      requestAnimationFrame(f);
-    }
-    requestAnimationFrame(f);
-  })();
 
   // phone-only price drop: full price counts down to the real price, follows geo-price.js
   (function(){
